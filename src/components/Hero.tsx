@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { ArrowDown, Brain, Briefcase, GraduationCap, Mail, Rocket, Sparkles, type LucideIcon } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { personalInfo, stats } from "@/data/portfolio";
@@ -35,22 +36,38 @@ function Orb({ className }: { className: string }) {
   );
 }
 
-// Animated typing cursor
+const roles = [
+  "AI/ML & Backend Developer",
+  "Agentic AI & LLM Engineer",
+  "Python & FastAPI Builder",
+  "MCP Systems Developer",
+];
+
 function TypedText() {
-  const roles = [
-    "AI/ML & Backend Developer",
-    "Agentic AI Builder",
-    "Python & FastAPI Engineer",
-    "MCP & LLM Developer",
-  ];
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setIndex((prev) => (prev + 1) % roles.length);
+    }, 3000);
+    return () => clearInterval(id);
+  }, []);
+
   return (
-    <motion.span
-      className="gradient-text font-display font-extrabold"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-    >
-      {roles[0]}
-    </motion.span>
+    <div className="inline-flex items-center justify-center min-h-[2.25rem]">
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={roles[index]}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.3, ease: "easeOut" as const }}
+          className="text-primary font-display font-semibold tracking-wide"
+        >
+          {roles[index]}
+        </motion.span>
+      </AnimatePresence>
+    </div>
   );
 }
 
@@ -62,7 +79,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-4"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-4 pt-28 pb-20"
     >
       {/* Background Orbs */}
       <Orb className="w-[600px] h-[600px] bg-primary/10 -top-32 -left-32" />
@@ -94,16 +111,16 @@ export default function Hero() {
         {/* Name */}
         <motion.h1
           variants={itemVariants}
-          className="text-5xl sm:text-7xl lg:text-8xl font-display font-black tracking-tight text-foreground mb-4"
+          className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-foreground mb-3"
         >
           Hi, I'm{" "}
-          <span className="gradient-text-warm">Pavan</span>
+          <span className="gradient-text">Pavan</span>
         </motion.h1>
 
         {/* Role */}
         <motion.div
           variants={itemVariants}
-          className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold mb-6"
+          className="text-xl sm:text-2xl lg:text-[1.75rem] mb-5"
         >
           <TypedText />
         </motion.div>
@@ -111,7 +128,7 @@ export default function Hero() {
         {/* Tagline */}
         <motion.p
           variants={itemVariants}
-          className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-10"
+          className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed mb-9"
         >
           {personalInfo.tagline}
         </motion.p>

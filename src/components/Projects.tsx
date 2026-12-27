@@ -205,7 +205,7 @@ export default function Projects() {
                   animate={{
                     boxShadow:
                       hovered === project.id
-                        ? "inset 0 0 60px rgba(132, 204, 22, 0.08)"
+                        ? "inset 0 0 60px rgba(243, 229, 171, 0.08)"
                         : "inset 0 0 0px transparent",
                   }}
                   transition={{ duration: 0.4 }}

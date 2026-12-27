@@ -5,7 +5,7 @@
 export const personalInfo = {
   name: "Pavan Chandra K C",
   title: "AI/ML & Backend Developer",
-  tagline: "Building scalable AI/ML & backend systems with Python, LLMs, FastAPI, PostgreSQL & AWS.",
+  tagline: "Crafting LLM-powered agents, MCP integrations, and resilient backend services with Python, FastAPI, PostgreSQL & AWS.",
   bio: "Computer Science (AI&ML) graduate skilled in Python, machine learning, and backend development with Node.js, PostgreSQL, and AWS. I build agentic AI systems using LLMs, prompt engineering, and Model Context Protocol (MCP), focusing on scalable, data-driven engineering.",
   email: "pavanchandra2599@gmail.com",
   phone: "+91 6366296702",
