@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { ExternalLink, Layers, Star, Zap } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import { projects } from "@/data/portfolio";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -51,10 +53,10 @@ export default function Projects() {
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-border/60 text-xs font-medium text-muted-foreground mb-4">
+          <Badge variant="outline" className="mb-4">
             <Layers size={12} />
             PROJECTS
-          </div>
+          </Badge>
           <h2 className="section-title mb-4">
             Things I've{" "}
             <span className="gradient-text">Built</span>
@@ -73,17 +75,15 @@ export default function Projects() {
           animate={isInView ? "visible" : "hidden"}
         >
           {categories.map((cat) => (
-            <button
+            <Button
               key={cat}
+              variant={filter === cat ? "default" : "outline"}
+              size="sm"
               onClick={() => setFilter(cat)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                filter === cat
-                  ? "bg-primary text-white shadow-lg shadow-primary/30"
-                  : "glass border border-border/60 text-muted-foreground hover:text-foreground hover:border-primary/40"
-              }`}
+              className="rounded-full px-4 py-2 h-auto text-sm"
             >
               {cat}
-            </button>
+            </Button>
           ))}
         </motion.div>
 
@@ -205,7 +205,7 @@ export default function Projects() {
                   animate={{
                     boxShadow:
                       hovered === project.id
-                        ? "inset 0 0 60px rgba(139, 92, 246, 0.06)"
+                        ? "inset 0 0 60px rgba(243, 229, 171, 0.08)"
                         : "inset 0 0 0px transparent",
                   }}
                   transition={{ duration: 0.4 }}
@@ -224,17 +224,16 @@ export default function Projects() {
           animate={isInView ? "visible" : "hidden"}
         >
           <p className="text-muted-foreground mb-4">Want to see more? Check out all my repositories</p>
-          <motion.a
-            href="https://github.com/pavanchandrakc"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-outline inline-flex"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
-          >
-            <FaGithub size={16} />
-            View All on GitHub
-          </motion.a>
+          <Button variant="outline" asChild>
+            <a
+              href="https://github.com/pavanchandrakc"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaGithub size={16} />
+              View All on GitHub
+            </a>
+          </Button>
         </motion.div>
       </div>
     </section>

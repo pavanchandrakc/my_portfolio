@@ -8,6 +8,7 @@ const navLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
+  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
@@ -39,10 +40,10 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
-            className={`mx-auto flex max-w-[1220px] items-center justify-between rounded-[28px] border transition-all duration-300 ${
+            className={`mx-auto flex max-w-[1220px] items-center justify-between rounded-[28px] border backdrop-blur-xl transition-all duration-300 ${
               scrolled
-                ? "border-[#dfe8f8] bg-[#edf3fa]/90 px-4 py-2.5 shadow-[0_12px_35px_rgba(148,163,184,0.18)]"
-                : "border-[#dfe8f8] bg-[#edf3fa]/90 px-4 py-3 shadow-[0_12px_35px_rgba(148,163,184,0.16)]"
+                ? "border-[#faf6ee]/15 bg-[#102038]/92 px-4 py-2.5 shadow-[0_12px_35px_rgba(4,10,20,0.45)]"
+                : "border-[#faf6ee]/15 bg-[#102038]/85 px-4 py-3 shadow-[0_12px_35px_rgba(4,10,20,0.35)]"
             }`}
           >
             <motion.button
@@ -50,20 +51,20 @@ export default function Navbar() {
               className="flex items-center gap-3 group"
               whileHover={{ scale: 1.01 }}
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#3d7ef6] via-[#4d6ef7] to-[#36c5f4] shadow-[0_8px_18px_rgba(59,130,246,0.28)]">
-                <span className="font-mono text-[18px] font-black leading-none text-white">&lt;/&gt;</span>
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#f3e5ab] to-[#e6cc8f] shadow-[0_8px_18px_rgba(243,229,171,0.22)]">
+                <span className="font-mono text-[18px] font-black leading-none text-[#0a1628]">&lt;/&gt;</span>
               </div>
-              <span className="font-display text-[1.1rem] font-bold tracking-tight text-[#111827]">
+              <span className="font-display text-[1.1rem] font-bold tracking-tight text-[#faf6ee]">
                 Pavan Chandra
               </span>
             </motion.button>
 
-            <nav className="hidden md:flex items-center gap-1 rounded-full bg-[#e7eef8] px-2 py-1.5">
+            <nav className="hidden md:flex items-center gap-1 rounded-full bg-[#faf6ee]/5 px-2 py-1.5 border border-[#faf6ee]/12">
               {navLinks.map((link, i) => (
                 <motion.button
                   key={link.label}
                   onClick={() => handleNav(link.href)}
-                  className="px-4 py-2.5 rounded-full text-[0.95rem] font-medium text-slate-600 transition-all duration-200 hover:text-slate-900"
+                  className="px-4 py-2.5 rounded-full text-[0.95rem] font-medium text-[#faf6ee]/75 transition-all duration-200 hover:text-[#faf6ee] hover:bg-[#faf6ee]/8"
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.08 + 0.3 }}
@@ -78,7 +79,7 @@ export default function Navbar() {
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#dfe8f8] bg-[#f7f9fc] text-slate-700 shadow-sm transition-all duration-200 hover:bg-white hover:text-slate-900"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#faf6ee]/15 bg-[#faf6ee]/5 text-[#faf6ee]/85 shadow-sm transition-all duration-200 hover:border-[#f3e5ab]/60 hover:bg-[#faf6ee]/10 hover:text-[#faf6ee]"
                 whileHover={{ scale: 1.06, rotate: -4 }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -90,7 +91,7 @@ export default function Navbar() {
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#dfe8f8] bg-[#f7f9fc] text-slate-700 shadow-sm transition-all duration-200 hover:bg-white hover:text-slate-900"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#faf6ee]/15 bg-[#faf6ee]/5 text-[#faf6ee]/85 shadow-sm transition-all duration-200 hover:border-[#f3e5ab]/60 hover:bg-[#faf6ee]/10 hover:text-[#faf6ee]"
                 whileHover={{ scale: 1.06, rotate: 4 }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -100,7 +101,7 @@ export default function Navbar() {
               </motion.a>
               <motion.a
                 href={`mailto:${personalInfo.email}`}
-                className="ml-1 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#3d7ef6] to-[#42b5f5] px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_rgba(59,130,246,0.28)] transition-all duration-200 hover:brightness-[1.02]"
+                className="ml-1 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#f3e5ab] to-[#e6cc8f] px-5 py-3 text-sm font-semibold text-[#0a1628] shadow-[0_12px_28px_rgba(243,229,171,0.22)] transition-all duration-200 hover:brightness-[1.04]"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.9 }}
@@ -114,7 +115,7 @@ export default function Navbar() {
 
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden flex h-11 w-11 items-center justify-center rounded-full border border-[#dfe8f8] bg-[#f7f9fc] text-slate-700 hover:text-slate-900"
+              className="md:hidden flex h-11 w-11 items-center justify-center rounded-full border border-[#faf6ee]/15 bg-[#faf6ee]/5 text-[#faf6ee]/85 hover:text-[#faf6ee]"
               aria-label="Toggle navigation"
             >
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -128,9 +129,9 @@ export default function Navbar() {
         initial={false}
         animate={mobileOpen ? { opacity: 1 } : { opacity: 0, pointerEvents: "none" }}
       >
-        <div className="absolute inset-0 bg-slate-950/10 backdrop-blur-md" onClick={() => setMobileOpen(false)} />
+        <div className="absolute inset-0 bg-[#040a14]/65 backdrop-blur-md" onClick={() => setMobileOpen(false)} />
         <motion.div
-          className="absolute top-16 left-4 right-4 rounded-[26px] border border-[#dfe8f8] bg-[#edf3fa]/95 p-6 shadow-[0_12px_32px_rgba(148,163,184,0.2)]"
+          className="absolute top-16 left-4 right-4 rounded-[26px] border border-[#faf6ee]/15 bg-[#102038]/95 p-6 shadow-[0_12px_32px_rgba(4,10,20,0.5)]"
           initial={{ opacity: 0, y: -20, scale: 0.95 }}
           animate={mobileOpen ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -20, scale: 0.95 }}
           transition={{ duration: 0.2 }}
@@ -140,17 +141,17 @@ export default function Navbar() {
               <button
                 key={link.label}
                 onClick={() => handleNav(link.href)}
-                className="px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white transition-all"
+                className="px-4 py-3 rounded-xl text-left text-sm font-medium text-[#faf6ee]/80 hover:text-[#faf6ee] hover:bg-[#faf6ee]/10 transition-all"
               >
                 {link.label}
               </button>
             ))}
           </nav>
-          <div className="flex items-center gap-3 pt-4 border-t border-[#dfe8f8]">
-            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-700 hover:text-slate-900 border border-[#dfe8f8]">
+          <div className="flex items-center gap-3 pt-4 border-t border-[#faf6ee]/12">
+            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full bg-[#faf6ee]/5 text-[#faf6ee]/85 hover:text-[#faf6ee] border border-[#faf6ee]/15">
               <FaGithub size={18} />
             </a>
-            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-700 hover:text-slate-900 border border-[#dfe8f8]">
+            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full bg-[#faf6ee]/5 text-[#faf6ee]/85 hover:text-[#faf6ee] border border-[#faf6ee]/15">
               <FaLinkedin size={18} />
             </a>
             <a href={`mailto:${personalInfo.email}`} className="btn-primary !py-2.5 !px-4 text-sm ml-auto">
