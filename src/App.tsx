@@ -1,6 +1,5 @@
-import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import { useEffect, useState } from "react";
-import { Briefcase, Cpu, Layers, User } from "lucide-react";
+import type { ReactNode } from "react";
+import { useEffect, useRef } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import DoorsShowcase from "@/components/DoorsShowcase";
@@ -11,145 +10,133 @@ import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
-export type StageTab = "about" | "skills" | "experience" | "projects";
-
-const stageTabs: { id: StageTab; label: string; icon: typeof User }[] = [
-  { id: "about", label: "About & Pass", icon: User },
-  { id: "skills", label: "Tech Stack", icon: Cpu },
-  { id: "experience", label: "Journey", icon: Briefcase },
-  { id: "projects", label: "Projects", icon: Layers },
-];
-
-function LoadingScreen({ onDone }: { onDone: () => void }) {
-  useEffect(() => {
-    const t = setTimeout(onDone, 1200);
-    return () => clearTimeout(t);
-  }, [onDone]);
-
+function StackedCard({
+  children,
+  index,
+  setCardRef,
+}: {
+  children: ReactNode;
+  index: number;
+  setCardRef: (index: number, element: HTMLDivElement | null) => void;
+}) {
   return (
-    <motion.div
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#080B14]"
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.4 }}
+    <div
+      ref={(element) => setCardRef(index - 1, element)}
+      className={`sticky top-[5.5rem] mx-auto w-full max-w-7xl px-3 pb-4 sm:px-6 lg:px-8 ${
+        index > 1 ? "-mt-2 sm:-mt-3 xl:-mt-4" : ""
+      }`}
+      style={{ zIndex: index, transformOrigin: "center center" }}
     >
-      <motion.div
-        className="relative"
-        initial={{ scale: 0.8, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.35 }}
-      >
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#E9E8F8] to-[#8DB9F0] flex items-center justify-center shadow-2xl shadow-[#8DB9F0]/30">
-          <span className="text-2xl font-display font-black text-[#080B14]">P</span>
-        </div>
-      </motion.div>
-      <motion.p
-        className="mt-5 text-sm text-muted-foreground font-mono"
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-      >
-        Loading portfolio...
-      </motion.p>
-    </motion.div>
+      <div className="mx-auto flex min-h-[calc(100svh-8rem)] max-h-[calc(100svh-7rem)] max-w-[1220px] flex-col overflow-x-hidden overflow-y-auto rounded-[1.75rem] border border-white/12 bg-[#0B1020] shadow-[0_20px_50px_rgba(4,6,14,0.38)]">
+        {children}
+      </div>
+    </div>
   );
 }
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<StageTab>("projects");
+  const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
 
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  });
+  useEffect(() => {
+    let frame = 0;
 
-  const navigateToStage = (tab: StageTab) => {
-    setActiveTab(tab);
-    setTimeout(() => {
-      document.querySelector("#workspace")?.scrollIntoView({ behavior: "smooth" });
-    }, 60);
-  };
+    const updateCardStack = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const viewportHeight = window.innerHeight;
+        const stickyTop = 88;
+
+        cardRefs.current.forEach((card, index) => {
+          if (!card) return;
+          const nextCard = cardRefs.current[index + 1];
+
+          if (!nextCard) {
+            card.style.transform = "";
+            return;
+          }
+
+          const nextTop = nextCard.getBoundingClientRect().top;
+          const progress = Math.max(
+            0,
+            Math.min(1, (viewportHeight - nextTop) / (viewportHeight - stickyTop))
+          );
+          card.style.transform = `scale(${1 - 0.04 * progress})`;
+        });
+      });
+    };
+
+    updateCardStack();
+    window.addEventListener("scroll", updateCardStack, { passive: true });
+    window.addEventListener("resize", updateCardStack);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateCardStack);
+      window.removeEventListener("resize", updateCardStack);
+    };
+  }, []);
 
   return (
     <>
-      <AnimatePresence mode="wait">
-        {loading && <LoadingScreen key="loader" onDone={() => setLoading(false)} />}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {!loading && (
-          <motion.div
-            key="app"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.45 }}
-          >
-            <motion.div
-              className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#8DB9F0] via-[#E9E8F8] to-[#8DB9F0] origin-left z-[60]"
-              style={{ scaleX }}
-            />
-            <Navbar
-              activeTab={activeTab}
-              onSelectTab={navigateToStage}
-            />
-
-            <main>
-              <Hero onSelectTab={navigateToStage} />
-              <DoorsShowcase onSelectTab={navigateToStage} />
-
-              {/* Consolidated Interactive Studio Stage */}
-              <section id="workspace" className="py-10 sm:py-16 px-4 relative">
-                <div className="max-w-7xl mx-auto">
-                  {/* Sticky-style Tab Switcher */}
-                  <div className="flex justify-center mb-4">
-                    <div className="inline-flex flex-wrap justify-center gap-1.5 rounded-2xl border border-[#E9E8F8]/14 bg-[#0B1020]/90 backdrop-blur-xl p-1.5 shadow-[0_14px_40px_rgba(4,6,14,0.55)]">
-                      {stageTabs.map(({ id, label, icon: Icon }) => {
-                        const isActive = activeTab === id;
-                        return (
-                          <button
-                            key={id}
-                            type="button"
-                            onClick={() => setActiveTab(id)}
-                            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                              isActive
-                                ? "bg-gradient-to-r from-[#E9E8F8] to-[#8DB9F0] text-[#080B14] font-bold shadow-[0_6px_20px_rgba(141,185,240,0.3)]"
-                                : "text-[#E9E8F8]/70 hover:text-[#E9E8F8] hover:bg-[#E9E8F8]/[0.06]"
-                            }`}
-                          >
-                            <Icon size={15} />
-                            {label}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Active Panel */}
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeTab}
-                      initial={{ opacity: 0, y: 14 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -14 }}
-                      transition={{ duration: 0.25 }}
-                    >
-                      {activeTab === "about" && <About />}
-                      {activeTab === "skills" && <Skills />}
-                      {activeTab === "experience" && <Experience />}
-                      {activeTab === "projects" && <Projects />}
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </section>
-
-              <Contact />
-            </main>
-            <Footer />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Navbar />
+      <main className="relative pb-6 pt-24 sm:pt-28">
+        <StackedCard
+          index={1}
+          setCardRef={(i, element) => {
+            cardRefs.current[i] = element;
+          }}
+        >
+          <Hero />
+        </StackedCard>
+        <StackedCard
+          index={2}
+          setCardRef={(i, element) => {
+            cardRefs.current[i] = element;
+          }}
+        >
+          <DoorsShowcase />
+        </StackedCard>
+        <StackedCard
+          index={3}
+          setCardRef={(i, element) => {
+            cardRefs.current[i] = element;
+          }}
+        >
+          <About />
+        </StackedCard>
+        <StackedCard
+          index={4}
+          setCardRef={(i, element) => {
+            cardRefs.current[i] = element;
+          }}
+        >
+          <Skills />
+        </StackedCard>
+        <StackedCard
+          index={5}
+          setCardRef={(i, element) => {
+            cardRefs.current[i] = element;
+          }}
+        >
+          <Experience />
+        </StackedCard>
+        <StackedCard
+          index={6}
+          setCardRef={(i, element) => {
+            cardRefs.current[i] = element;
+          }}
+        >
+          <Projects />
+        </StackedCard>
+        <StackedCard
+          index={7}
+          setCardRef={(i, element) => {
+            cardRefs.current[i] = element;
+          }}
+        >
+          <Contact />
+        </StackedCard>
+      </main>
+      <Footer />
     </>
   );
 }
