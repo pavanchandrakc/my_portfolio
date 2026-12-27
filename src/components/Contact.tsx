@@ -51,7 +51,7 @@ export default function Contact() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="contact" className="py-28 px-4 relative" ref={ref}>
+    <section id="contact" className="py-16 sm:py-24 px-4 relative overflow-hidden" ref={ref}>
       <div className="absolute left-1/2 -translate-x-1/2 top-0 w-[600px] h-[300px] bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto">

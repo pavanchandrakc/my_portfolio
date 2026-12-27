@@ -32,18 +32,18 @@ export default function Navbar() {
     <>
       <motion.header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled ? "py-3" : "py-5"
+          scrolled ? "py-2.5 sm:py-3" : "py-3.5 sm:py-5"
         }`}
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" as const }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div
-            className={`mx-auto flex max-w-[1220px] items-center justify-between rounded-[28px] border backdrop-blur-xl transition-all duration-300 ${
+            className={`mx-auto flex max-w-[1220px] items-center justify-between rounded-[24px] sm:rounded-[28px] border backdrop-blur-xl transition-all duration-300 ${
               scrolled
-                ? "border-[#faf6ee]/15 bg-[#102038]/92 px-4 py-2.5 shadow-[0_12px_35px_rgba(4,10,20,0.45)]"
-                : "border-[#faf6ee]/15 bg-[#102038]/85 px-4 py-3 shadow-[0_12px_35px_rgba(4,10,20,0.35)]"
+                ? "border-[#faf6ee]/15 bg-[#102038]/92 px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-[0_12px_35px_rgba(4,10,20,0.45)]"
+                : "border-[#faf6ee]/15 bg-[#102038]/85 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-[0_12px_35px_rgba(4,10,20,0.35)]"
             }`}
           >
             <motion.button
@@ -131,7 +131,7 @@ export default function Navbar() {
       >
         <div className="absolute inset-0 bg-[#040a14]/65 backdrop-blur-md" onClick={() => setMobileOpen(false)} />
         <motion.div
-          className="absolute top-16 left-4 right-4 rounded-[26px] border border-[#faf6ee]/15 bg-[#102038]/95 p-6 shadow-[0_12px_32px_rgba(4,10,20,0.5)]"
+          className="absolute top-24 left-3 right-3 rounded-[24px] border border-[#faf6ee]/15 bg-[#102038]/95 p-5 shadow-[0_12px_32px_rgba(4,10,20,0.5)]"
           initial={{ opacity: 0, y: -20, scale: 0.95 }}
           animate={mobileOpen ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -20, scale: 0.95 }}
           transition={{ duration: 0.2 }}

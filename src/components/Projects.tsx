@@ -41,7 +41,7 @@ export default function Projects() {
   const filtered = filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="py-28 px-4 relative" ref={ref}>
+    <section id="projects" className="py-16 sm:py-24 px-4 relative overflow-hidden" ref={ref}>
       <div className="absolute right-0 bottom-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto">
@@ -80,7 +80,7 @@ export default function Projects() {
               variant={filter === cat ? "default" : "outline"}
               size="sm"
               onClick={() => setFilter(cat)}
-              className="rounded-full px-4 py-2 h-auto text-sm"
+              className="rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 h-auto text-xs sm:text-sm"
             >
               {cat}
             </Button>

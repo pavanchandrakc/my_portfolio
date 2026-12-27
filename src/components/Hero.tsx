@@ -79,7 +79,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-4 pt-28 pb-20"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-4 pt-24 pb-14 sm:pt-28 sm:pb-20"
     >
       {/* Background Orbs */}
       <Orb className="w-[600px] h-[600px] bg-primary/10 -top-32 -left-32" />
@@ -136,7 +136,7 @@ export default function Hero() {
         {/* CTA Buttons */}
         <motion.div
           variants={itemVariants}
-          className="flex flex-wrap items-center justify-center gap-4 mb-14"
+          className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-8 sm:mb-12"
         >
           <Button
             size="lg"
@@ -160,7 +160,7 @@ export default function Hero() {
         </motion.div>
 
         {/* Social Links */}
-        <motion.div variants={itemVariants} className="flex justify-center gap-4 mb-16">
+        <motion.div variants={itemVariants} className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-10 sm:mb-14">
           {[
             { href: personalInfo.github, icon: FaGithub, label: "GitHub" },
             { href: personalInfo.linkedin, icon: FaLinkedin, label: "LinkedIn" },
@@ -212,7 +212,7 @@ export default function Hero() {
       {/* Scroll Indicator */}
       <motion.button
         onClick={scrollToAbout}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+        className="mt-10 sm:mt-12 flex flex-col items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.5 }}
