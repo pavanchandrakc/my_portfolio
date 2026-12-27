@@ -17,10 +17,10 @@ const fadeUp = {
 };
 
 const highlights = [
-  { icon: Code, label: "Agentic AI & LLMs", color: "text-[#C6F432]" },
-  { icon: Zap, label: "FastAPI & Node.js APIs", color: "text-white" },
-  { icon: Database, label: "PostgreSQL & AWS", color: "text-[#C6F432]" },
-  { icon: Brain, label: "MCP & Evaluation", color: "text-white" },
+  { icon: Code, label: "Agentic AI & LLMs", color: "text-[#8DB9F0]" },
+  { icon: Zap, label: "FastAPI & Node.js APIs", color: "text-[#E9E8F8]" },
+  { icon: Database, label: "PostgreSQL & AWS", color: "text-[#8DB9F0]" },
+  { icon: Brain, label: "MCP & Evaluation", color: "text-[#E9E8F8]" },
 ];
 
 export default function About() {

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
-import { Mail, Send, MessageSquare, FileText } from "lucide-react";
+import { useRef, useState } from "react";
+import { Mail, Send, MessageSquare, FileText, Copy, Check } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { personalInfo } from "@/data/portfolio";
 import { Badge } from "@/components/ui/badge";
@@ -22,8 +22,8 @@ const contactLinks = [
     label: "Email",
     value: personalInfo.email,
     href: `mailto:${personalInfo.email}`,
-    color: "text-[#C6F432]",
-    bg: "from-[#C6F432]/10 to-white/[0.03] border-[#C6F432]/25",
+    color: "text-[#8DB9F0]",
+    bg: "from-[#8DB9F0]/12 to-[#E9E8F8]/[0.03] border-[#8DB9F0]/28",
     description: "Best for project inquiries",
   },
   {
@@ -31,8 +31,8 @@ const contactLinks = [
     label: "GitHub",
     value: "pavanchandrakc",
     href: personalInfo.github,
-    color: "text-white",
-    bg: "from-white/[0.08] to-white/[0.02] border-white/15",
+    color: "text-[#E9E8F8]",
+    bg: "from-[#E9E8F8]/[0.08] to-[#8DB9F0]/[0.02] border-[#E9E8F8]/16",
     description: "Check out my code & projects",
   },
   {
@@ -40,8 +40,8 @@ const contactLinks = [
     label: "LinkedIn",
     value: "pavanchandra-k-c",
     href: personalInfo.linkedin,
-    color: "text-[#C6F432]",
-    bg: "from-[#C6F432]/10 to-white/[0.03] border-[#C6F432]/25",
+    color: "text-[#8DB9F0]",
+    bg: "from-[#8DB9F0]/12 to-[#E9E8F8]/[0.03] border-[#8DB9F0]/28",
     description: "Let's connect professionally",
   },
 ];
@@ -49,6 +49,13 @@ const contactLinks = [
 export default function Contact() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    await navigator.clipboard.writeText(personalInfo.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
 
   return (
     <section id="contact" className="py-16 sm:py-24 px-4 relative overflow-hidden" ref={ref}>
@@ -116,17 +123,23 @@ export default function Contact() {
             </motion.a>
           ))}
 
-          {/* Resume Download */}
-          <Button asChild className="mt-2 w-full">
-            <a
-              href={personalInfo.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FileText size={16} />
-              View My Resume
-            </a>
-          </Button>
+          {/* Actions */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+            <Button asChild className="w-full">
+              <a
+                href={personalInfo.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FileText size={16} />
+                View My Resume
+              </a>
+            </Button>
+            <Button type="button" variant="outline" onClick={copyEmail} className="w-full">
+              {copied ? <Check size={16} className="text-[#8DB9F0]" /> : <Copy size={16} />}
+              {copied ? "Email Copied!" : "Copy Email Address"}
+            </Button>
+          </div>
         </motion.div>
       </div>
     </section>

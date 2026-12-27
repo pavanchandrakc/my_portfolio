@@ -32,7 +32,7 @@ export function SpotlightCard({ children, className, ...props }: SpotlightCardPr
         className="pointer-events-none absolute -inset-px transition-opacity duration-300"
         style={{
           opacity,
-          background: `radial-gradient(420px circle at ${pos.x}px ${pos.y}px, rgba(198, 244, 50, 0.14), transparent 60%)`,
+          background: `radial-gradient(420px circle at ${pos.x}px ${pos.y}px, rgba(141, 185, 240, 0.16), transparent 60%)`,
         }}
       />
       <div className="relative z-10 h-full">{children}</div>

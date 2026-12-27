@@ -2,12 +2,14 @@ import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import DoorsShowcase from "@/components/DoorsShowcase";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import CommandPalette from "@/components/CommandPalette";
 
 function LoadingScreen({ onDone }: { onDone: () => void }) {
   useEffect(() => {
@@ -59,6 +61,7 @@ function LoadingScreen({ onDone }: { onDone: () => void }) {
 
 export default function App() {
   const [loading, setLoading] = useState(true);
+  const [cmdOpen, setCmdOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -81,12 +84,14 @@ export default function App() {
             transition={{ duration: 0.5 }}
           >
             <motion.div
-              className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#C6F432] via-[#E2FA8D] to-white origin-left z-[60]"
+              className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#8DB9F0] via-[#E9E8F8] to-[#8DB9F0] origin-left z-[60]"
               style={{ scaleX }}
             />
-            <Navbar />
+            <Navbar onOpenCommand={() => setCmdOpen(true)} />
+            <CommandPalette open={cmdOpen} onOpenChange={setCmdOpen} />
             <main>
               <Hero />
+              <DoorsShowcase />
               <About />
               <Skills />
               <Experience />

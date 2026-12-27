@@ -1,218 +1,217 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ArrowDown, Brain, Briefcase, GraduationCap, Mail, Rocket, Sparkles, type LucideIcon } from "lucide-react";
+import { ArrowDown, Mail, MapPin, Sparkles } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import { personalInfo, stats } from "@/data/portfolio";
+import { personalInfo } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
-import { SpotlightCard } from "@/components/ui/spotlight-card";
-
-const statIcons: Record<string, LucideIcon> = {
-  "graduation-cap": GraduationCap,
-  briefcase: Briefcase,
-  rocket: Rocket,
-  brain: Brain,
-};
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.12, delayChildren: 0.2 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" as const } },
-};
-
-function Orb({ className }: { className: string }) {
-  return <div className={`absolute rounded-full blur-3xl pointer-events-none ${className}`} />;
-}
 
 const roles = [
-  "AI/ML & Backend Developer",
-  "Agentic AI & LLM Engineer",
-  "Python & FastAPI Builder",
-  "MCP Systems Developer",
+  "AI/ML Developer",
+  "Backend Engineer",
+  "Agentic AI Builder",
+  "MCP Systems Dev",
 ];
 
-function TypedText() {
+function NotebookRoleFlip() {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
     const id = setInterval(() => {
       setIndex((prev) => (prev + 1) % roles.length);
-    }, 3000);
+    }, 2600);
     return () => clearInterval(id);
   }, []);
 
   return (
-    <div className="inline-flex items-center justify-center min-h-[2.25rem]">
-      <AnimatePresence mode="wait">
-        <motion.span
-          key={roles[index]}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.3, ease: "easeOut" as const }}
-          className="text-primary font-display font-semibold italic tracking-wide text-xl sm:text-2xl"
-        >
-          {roles[index]}
-        </motion.span>
-      </AnimatePresence>
+    <div className="relative inline-block mt-2" style={{ perspective: "900px" }}>
+      {/* Notebook binding rings */}
+      <div className="flex justify-between px-4 -mb-1.5 relative z-20">
+        {Array.from({ length: 10 }).map((_, i) => (
+          <span
+            key={i}
+            className="h-3.5 w-1.5 rounded-full bg-gradient-to-b from-[#E9E8F8]/90 via-[#8DB9F0]/60 to-[#080B14] shadow-sm"
+          />
+        ))}
+      </div>
+
+      {/* Flipping card */}
+      <div className="relative rounded-2xl border border-[#E9E8F8]/16 bg-gradient-to-br from-[#131B2E] via-[#0D1322] to-[#080B14] px-6 py-4 sm:px-8 sm:py-5 shadow-[inset_0_1px_0_rgba(233,232,248,0.1),0_20px_45px_rgba(4,6,14,0.6)] overflow-hidden min-w-[260px] sm:min-w-[360px]">
+        {/* subtle hole punches */}
+        <div className="flex justify-between px-0.5 mb-2 opacity-35">
+          {Array.from({ length: 10 }).map((_, i) => (
+            <span key={i} className="h-1.5 w-1.5 rounded-full bg-[#080B14] border border-[#E9E8F8]/25" />
+          ))}
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={roles[index]}
+            initial={{ rotateX: -75, opacity: 0 }}
+            animate={{ rotateX: 0, opacity: 1 }}
+            exit={{ rotateX: 75, opacity: 0 }}
+            transition={{ duration: 0.42, ease: "easeOut" }}
+            style={{ transformOrigin: "top center" }}
+            className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[#E9E8F8]"
+          >
+            <span className="text-[#8DB9F0]">{roles[index].split(" ")[0]}</span>{" "}
+            <span>{roles[index].split(" ").slice(1).join(" ")}</span>
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
 
 export default function Hero() {
-  const scrollToAbout = () => {
-    document.querySelector("#about")?.scrollIntoView({ behavior: "smooth" });
+  const scrollToDoors = () => {
+    document.querySelector("#doors")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-4 pt-24 pb-14 sm:pt-28 sm:pb-20"
+      className="relative min-h-screen flex flex-col justify-between overflow-hidden px-4 pt-28 pb-10 sm:pt-32 sm:pb-12"
     >
-      {/* Background Orbs */}
-      <Orb className="w-[600px] h-[600px] bg-primary/10 -top-32 -left-32" />
-      <Orb className="w-[400px] h-[400px] bg-accent/8 top-1/4 right-0" />
-      <Orb className="w-[300px] h-[300px] bg-primary/8 bottom-0 left-1/4" />
+      {/* Atmospheric Sky-Blue & Lavender Glow */}
+      <div className="pointer-events-none absolute -top-24 left-1/4 w-[500px] h-[500px] rounded-full bg-[#8DB9F0]/14 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 right-1/4 w-[420px] h-[420px] rounded-full bg-[#E9E8F8]/[0.06] blur-3xl" />
 
-      {/* Grid overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
-
-      {/* Main Content */}
-      <motion.div
-        className="relative z-10 w-full max-w-5xl mx-auto text-center"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <motion.h1
-          variants={itemVariants}
-          className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-foreground mb-3 leading-[1.05]"
-        >
-          Hi, I'm{" "}
-          <span className="font-editorial gradient-text pr-1">Pavan</span>
-        </motion.h1>
-
-        <motion.div
-          variants={itemVariants}
-          className="text-xl sm:text-2xl lg:text-[1.75rem] mb-5 flex justify-center"
-        >
-          <TypedText />
-        </motion.div>
-
-        <motion.p
-          variants={itemVariants}
-          className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed mb-9"
-        >
-          {personalInfo.tagline}
-        </motion.p>
-
-        {/* CTA Buttons */}
-        <motion.div
-          variants={itemVariants}
-          className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-8 sm:mb-10"
-        >
-          <Button
-            size="lg"
-            onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
-          >
-            <Sparkles size={16} />
-            Explore Projects
-          </Button>
-          <Button variant="outline" size="lg" asChild>
-            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer">
-              <FaGithub size={16} />
-              GitHub
-            </a>
-          </Button>
-          <Button variant="outline" size="lg" asChild>
-            <a href={`mailto:${personalInfo.email}`}>
-              <Mail size={16} />
-              Contact
-            </a>
-          </Button>
-        </motion.div>
-
-        {/* Social Links */}
-        <motion.div
-          variants={itemVariants}
-          className="flex flex-wrap justify-center gap-3 mb-10 sm:mb-14"
-        >
-          {[
-            { href: personalInfo.github, icon: FaGithub, label: "GitHub" },
-            { href: personalInfo.linkedin, icon: FaLinkedin, label: "LinkedIn" },
-            { href: `mailto:${personalInfo.email}`, icon: Mail, label: "Email" },
-          ].map(({ href, icon: Icon, label }) => (
-            <motion.a
-              key={label}
-              href={href}
-              target={href.startsWith("mailto") ? "_self" : "_blank"}
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3.5 py-2 glass rounded-xl border border-border/50 text-xs sm:text-sm text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all duration-300"
-              whileHover={{ scale: 1.04, y: -2 }}
-              whileTap={{ scale: 0.97 }}
+      <div className="relative z-10 w-full max-w-7xl mx-auto my-auto">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column */}
+          <div className="lg:col-span-7 text-center lg:text-left">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#E9E8F8]/65 mb-5"
             >
-              <Icon size={14} />
-              {label}
-            </motion.a>
-          ))}
-        </motion.div>
+              <span className="h-2 w-2 rounded-full bg-[#8DB9F0]" />
+              AI/ML &amp; Backend Developer
+            </motion.div>
 
-        {/* Stats with upward Lime Glow */}
-        <motion.div
-          variants={itemVariants}
-          className="relative"
-        >
-          <div className="pointer-events-none absolute -inset-x-6 -top-10 -bottom-6 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(198,244,50,0.24)_0%,rgba(198,244,50,0.06)_45%,transparent_72%)] blur-2xl" />
-          <div className="relative grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-          {stats.map((stat, i) => {
-            const StatIcon = statIcons[stat.icon] || Rocket;
-            return (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.7 + i * 0.08 }}
-                whileHover={{ y: -4 }}
-              >
-                <SpotlightCard className="rounded-2xl px-4 py-5 text-center border-border/50 hover:border-primary/35 group">
-                  <div className="flex justify-center mb-2 text-primary">
-                    <StatIcon size={22} />
-                  </div>
-                  <div className="font-display text-xl sm:text-2xl font-bold gradient-text">
-                    {stat.value}
-                  </div>
-                  <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
-                </SpotlightCard>
-              </motion.div>
-            );
-          })}
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08 }}
+              className="text-4xl sm:text-6xl lg:text-[4.25rem] font-display font-extrabold tracking-tight text-[#E9E8F8] leading-[1.06]"
+            >
+              Hi, I&apos;m <span className="gradient-text">Pavan.</span>
+              <br />
+              <span className="text-[#E9E8F8]/85 font-semibold text-3xl sm:text-5xl lg:text-[3.25rem]">
+                I am a
+              </span>
+            </motion.h1>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.16 }}
+              className="mb-7 flex justify-center lg:justify-start"
+            >
+              <NotebookRoleFlip />
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.24 }}
+              className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8"
+            >
+              {personalInfo.tagline}
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.32 }}
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4"
+            >
+              <Button size="lg" onClick={scrollToDoors}>
+                <Sparkles size={16} />
+                Open the Doors
+              </Button>
+              <Button variant="outline" size="lg" asChild>
+                <a href={`mailto:${personalInfo.email}`}>
+                  <Mail size={16} />
+                  Start a Project
+                </a>
+              </Button>
+              <div className="flex items-center gap-2 ml-1">
+                <a
+                  href={personalInfo.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 rounded-xl glass border border-[#E9E8F8]/14 text-[#E9E8F8]/75 hover:text-[#8DB9F0] hover:border-[#8DB9F0]/50 transition-all"
+                  aria-label="GitHub"
+                >
+                  <FaGithub size={17} />
+                </a>
+                <a
+                  href={personalInfo.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 rounded-xl glass border border-[#E9E8F8]/14 text-[#E9E8F8]/75 hover:text-[#8DB9F0] hover:border-[#8DB9F0]/50 transition-all"
+                  aria-label="LinkedIn"
+                >
+                  <FaLinkedin size={17} />
+                </a>
+              </div>
+            </motion.div>
           </div>
-        </motion.div>
-      </motion.div>
 
-      {/* Scroll Indicator */}
-      <motion.button
-        onClick={scrollToAbout}
-        className="mt-10 sm:mt-12 flex flex-col items-center gap-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2 }}
-        whileHover={{ scale: 1.1 }}
-      >
-        <span className="text-xs font-medium">Scroll down</span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" as const }}
+          {/* Right Column — Portrait Card */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.2 }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
+            <div className="relative group">
+              <div className="pointer-events-none absolute -inset-4 rounded-[36px] bg-[radial-gradient(circle_at_center,rgba(141,185,240,0.28),transparent_70%)] blur-2xl opacity-80 group-hover:opacity-100 transition-opacity" />
+              <div className="relative w-64 h-72 sm:w-80 sm:h-96 rounded-[30px] overflow-hidden border border-[#E9E8F8]/16 glass-card shadow-[0_24px_60px_rgba(4,6,14,0.65)]">
+                <img
+                  src="https://avatars.githubusercontent.com/pavanchandrakc?v=4"
+                  alt={personalInfo.name}
+                  className="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080B14] via-transparent to-transparent opacity-80" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
+                  <div>
+                    <div className="text-sm font-display font-bold text-[#E9E8F8]">
+                      {personalInfo.name}
+                    </div>
+                    <div className="text-[11px] font-mono text-[#8DB9F0] inline-flex items-center gap-1">
+                      <MapPin size={10} /> {personalInfo.location}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => document.querySelector("#experience")?.scrollIntoView({ behavior: "smooth" })}
+                    className="rounded-full border border-[#E9E8F8]/20 bg-[#080B14]/75 backdrop-blur-md px-3 py-1.5 text-[11px] font-medium text-[#E9E8F8] hover:border-[#8DB9F0] hover:text-[#8DB9F0] transition-colors cursor-pointer"
+                  >
+                    My story →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Bottom Meta Strip */}
+      <div className="relative z-10 max-w-7xl w-full mx-auto mt-12 pt-5 border-t border-[#E9E8F8]/12 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-wider text-[#E9E8F8]/55">
+        <span>AVAILABLE FOR AI/ML &amp; BACKEND PROJECTS</span>
+        <button
+          type="button"
+          onClick={scrollToDoors}
+          className="inline-flex items-center gap-1.5 text-[#E9E8F8]/75 hover:text-[#8DB9F0] transition-colors cursor-pointer"
         >
-          <ArrowDown size={18} />
-        </motion.div>
-      </motion.button>
+          Scroll to explore <ArrowDown size={13} />
+        </button>
+        <span>BASED IN {personalInfo.location.toUpperCase()}</span>
+      </div>
     </section>
   );
 }

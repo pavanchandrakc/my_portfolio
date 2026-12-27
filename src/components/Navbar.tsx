@@ -1,11 +1,12 @@
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { useState } from "react";
-import { Menu, X, Mail } from "lucide-react";
+import { Menu, X, Mail, Search } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { personalInfo } from "@/data/portfolio";
 
 const navLinks = [
   { label: "Home", href: "#home" },
+  { label: "Doors", href: "#doors" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
@@ -13,7 +14,7 @@ const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { scrollY } = useScroll();
@@ -42,8 +43,8 @@ export default function Navbar() {
           <div
             className={`mx-auto flex max-w-[1220px] items-center justify-between rounded-[24px] sm:rounded-[28px] border backdrop-blur-xl transition-all duration-300 ${
               scrolled
-                ? "border-white/12 bg-[#0B0B0C]/90 px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-[0_12px_35px_rgba(0,0,0,0.55)]"
-                : "border-white/12 bg-[#0B0B0C]/82 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-[0_12px_35px_rgba(0,0,0,0.45)]"
+                ? "border-[#E9E8F8]/14 bg-[#080B14]/90 px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-[0_12px_35px_rgba(4,6,14,0.55)]"
+                : "border-[#E9E8F8]/14 bg-[#080B14]/82 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-[0_12px_35px_rgba(4,6,14,0.45)]"
             }`}
           >
             <motion.button
@@ -51,20 +52,20 @@ export default function Navbar() {
               className="flex items-center gap-3 group"
               whileHover={{ scale: 1.01 }}
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#D5F861] to-[#C6F432] shadow-[0_8px_18px_rgba(198,244,50,0.28)]">
-                <span className="font-mono text-[18px] font-black leading-none text-[#0B0B0C]">&lt;/&gt;</span>
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E9E8F8] to-[#8DB9F0] shadow-[0_8px_18px_rgba(141,185,240,0.28)]">
+                <span className="font-mono text-[18px] font-black leading-none text-[#080B14]">&lt;/&gt;</span>
               </div>
-              <span className="font-display text-[1.1rem] font-bold tracking-tight text-white">
+              <span className="font-display text-[1.1rem] font-bold tracking-tight text-[#E9E8F8]">
                 Pavan Chandra
               </span>
             </motion.button>
 
-            <nav className="hidden md:flex items-center gap-1 rounded-full bg-white/5 px-2 py-1.5 border border-white/10">
+            <nav className="hidden md:flex items-center gap-1 rounded-full bg-[#E9E8F8]/5 px-2 py-1.5 border border-[#E9E8F8]/10">
               {navLinks.map((link, i) => (
                 <motion.button
                   key={link.label}
                   onClick={() => handleNav(link.href)}
-                  className="px-4 py-2.5 rounded-full text-[0.95rem] font-medium text-white/75 transition-all duration-200 hover:text-white hover:bg-white/8"
+                  className="px-4 py-2.5 rounded-full text-[0.95rem] font-medium text-[#E9E8F8]/75 transition-all duration-200 hover:text-[#E9E8F8] hover:bg-[#E9E8F8]/8"
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.08 + 0.3 }}
@@ -74,12 +75,24 @@ export default function Navbar() {
               ))}
             </nav>
 
-            <div className="hidden md:flex items-center gap-3">
+            <div className="hidden md:flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={onOpenCommand}
+                className="inline-flex items-center gap-2 rounded-full border border-[#E9E8F8]/14 bg-[#E9E8F8]/5 px-3.5 py-2 text-xs font-mono text-[#E9E8F8]/75 hover:border-[#8DB9F0]/60 hover:text-[#E9E8F8] transition-all cursor-pointer"
+                title="Quick Command Palette (Ctrl+K)"
+              >
+                <Search size={13} className="text-[#8DB9F0]" />
+                <span>Jump</span>
+                <kbd className="rounded bg-[#E9E8F8]/10 px-1.5 py-0.5 text-[10px] text-[#E9E8F8]/65">
+                  ⌘K
+                </kbd>
+              </button>
               <motion.a
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 shadow-sm transition-all duration-200 hover:border-[#C6F432]/60 hover:bg-white/10 hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E9E8F8]/14 bg-[#E9E8F8]/5 text-[#E9E8F8]/80 shadow-sm transition-all duration-200 hover:border-[#8DB9F0]/60 hover:bg-[#E9E8F8]/10 hover:text-[#E9E8F8]"
                 whileHover={{ scale: 1.06, rotate: -4 }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -91,7 +104,7 @@ export default function Navbar() {
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 shadow-sm transition-all duration-200 hover:border-[#C6F432]/60 hover:bg-white/10 hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E9E8F8]/14 bg-[#E9E8F8]/5 text-[#E9E8F8]/80 shadow-sm transition-all duration-200 hover:border-[#8DB9F0]/60 hover:bg-[#E9E8F8]/10 hover:text-[#E9E8F8]"
                 whileHover={{ scale: 1.06, rotate: 4 }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -101,7 +114,7 @@ export default function Navbar() {
               </motion.a>
               <motion.a
                 href={`mailto:${personalInfo.email}`}
-                className="ml-1 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#D5F861] to-[#C6F432] px-5 py-3 text-sm font-semibold text-[#0B0B0C] shadow-[0_12px_28px_rgba(198,244,50,0.28)] transition-all duration-200 hover:brightness-[1.05]"
+                className="ml-1 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E9E8F8] to-[#8DB9F0] px-5 py-3 text-sm font-semibold text-[#080B14] shadow-[0_12px_28px_rgba(141,185,240,0.28)] transition-all duration-200 hover:brightness-[1.05]"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.9 }}
@@ -131,7 +144,7 @@ export default function Navbar() {
       >
         <div className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={() => setMobileOpen(false)} />
         <motion.div
-          className="absolute top-24 left-3 right-3 rounded-[24px] border border-white/12 bg-[#0B0B0C]/95 p-5 shadow-[0_12px_32px_rgba(0,0,0,0.6)]"
+          className="absolute top-24 left-3 right-3 rounded-[24px] border border-[#E9E8F8]/14 bg-[#080B14]/95 p-5 shadow-[0_12px_32px_rgba(4,6,14,0.6)]"
           initial={{ opacity: 0, y: -20, scale: 0.95 }}
           animate={mobileOpen ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -20, scale: 0.95 }}
           transition={{ duration: 0.2 }}
