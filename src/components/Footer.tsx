@@ -1,12 +1,15 @@
 import { motion } from "framer-motion";
-import { Mail, Heart, Code2, ArrowUp } from "lucide-react";
+import { Mail, Heart, Code2, ArrowUp, FileText } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { personalInfo } from "@/data/portfolio";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 
 const footerLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
+  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
@@ -38,8 +41,7 @@ export default function Footer() {
               <span className="font-display font-bold text-lg gradient-text">Pavan Chandra</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
-              Full Stack Developer crafting meaningful digital experiences. 
-              Let's build something amazing together!
+              AI/ML & Backend Developer building scalable, data-driven systems and agentic AI workflows.
             </p>
           </div>
 
@@ -78,20 +80,22 @@ export default function Footer() {
                 </motion.a>
               ))}
             </div>
-            <motion.a
-              href={personalInfo.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-lg glass border border-border/60 text-muted-foreground hover:text-primary hover:border-primary/40 transition-all"
-              whileHover={{ scale: 1.03 }}
-            >
-              📄 View Resume
-            </motion.a>
+            <Button variant="outline" size="sm" asChild>
+              <a
+                href={personalInfo.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FileText size={13} />
+                View Resume
+              </a>
+            </Button>
           </div>
         </div>
 
+        <Separator />
         {/* Bottom Row */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-border/40">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8">
           <p className="text-sm text-muted-foreground flex items-center gap-1.5">
             Built with{" "}
             <Heart size={12} className="text-rose-400 fill-rose-400" />

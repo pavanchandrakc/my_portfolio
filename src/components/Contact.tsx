@@ -1,9 +1,14 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Mail, Send, MessageSquare, CheckCircle2, Loader2 } from "lucide-react";
+import { Mail, Send, MessageSquare, CheckCircle2, Loader2, FileText, PartyPopper } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { personalInfo } from "@/data/portfolio";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -78,10 +83,10 @@ export default function Contact() {
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-border/60 text-xs font-medium text-muted-foreground mb-4">
+          <Badge variant="outline" className="mb-4">
             <MessageSquare size={12} />
             CONTACT
-          </div>
+          </Badge>
           <h2 className="section-title mb-4">
             Let's Work{" "}
             <span className="gradient-text">Together</span>
@@ -132,30 +137,26 @@ export default function Contact() {
             ))}
 
             {/* Resume Download */}
-            <motion.a
-              href={personalInfo.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary mt-2 justify-center"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              initial={{ opacity: 0 }}
-              animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-              transition={{ delay: 0.8 }}
-            >
-              <Mail size={16} />
-              View My Resume
-            </motion.a>
+            <Button asChild className="mt-2 w-full">
+              <a
+                href={personalInfo.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FileText size={16} />
+                View My Resume
+              </a>
+            </Button>
           </motion.div>
 
           {/* Right — Contact Form */}
           <motion.div
-            className="glass-card border border-border/50 rounded-3xl p-8"
             variants={fadeUp}
             custom={2}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
           >
+            <Card className="p-8">
             {formState === "sent" ? (
               <motion.div
                 className="flex flex-col items-center justify-center text-center h-full min-h-[300px] gap-4"
@@ -169,16 +170,15 @@ export default function Contact() {
                 >
                   <CheckCircle2 size={64} className="text-emerald-400" />
                 </motion.div>
-                <h3 className="text-xl font-display font-bold">Message Sent! 🎉</h3>
+                <h3 className="text-xl font-display font-bold inline-flex items-center gap-2">
+                  Message Sent! <PartyPopper size={20} className="text-primary" />
+                </h3>
                 <p className="text-muted-foreground text-sm">
                   Thanks for reaching out! I'll get back to you as soon as possible.
                 </p>
-                <button
-                  onClick={() => setFormState("idle")}
-                  className="btn-outline text-sm mt-2"
-                >
+                <Button variant="outline" size="sm" onClick={() => setFormState("idle")} className="mt-2">
                   Send Another
-                </button>
+                </Button>
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-5">
@@ -188,7 +188,7 @@ export default function Contact() {
                   <label className="text-sm font-medium text-muted-foreground" htmlFor="name">
                     Your Name
                   </label>
-                  <input
+                  <Input
                     id="name"
                     name="name"
                     type="text"
@@ -196,7 +196,6 @@ export default function Contact() {
                     onChange={handleChange}
                     required
                     placeholder="John Doe"
-                    className="w-full px-4 py-3 rounded-xl border border-border/60 bg-background/50 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/10 transition-all"
                   />
                 </div>
 
@@ -204,7 +203,7 @@ export default function Contact() {
                   <label className="text-sm font-medium text-muted-foreground" htmlFor="email">
                     Email Address
                   </label>
-                  <input
+                  <Input
                     id="email"
                     name="email"
                     type="email"
@@ -212,7 +211,6 @@ export default function Contact() {
                     onChange={handleChange}
                     required
                     placeholder="john@example.com"
-                    className="w-full px-4 py-3 rounded-xl border border-border/60 bg-background/50 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/10 transition-all"
                   />
                 </div>
 
@@ -220,7 +218,7 @@ export default function Contact() {
                   <label className="text-sm font-medium text-muted-foreground" htmlFor="message">
                     Message
                   </label>
-                  <textarea
+                  <Textarea
                     id="message"
                     name="message"
                     value={form.message}
@@ -228,17 +226,10 @@ export default function Contact() {
                     required
                     rows={5}
                     placeholder="Hi Pavan! I'd love to discuss..."
-                    className="w-full px-4 py-3 rounded-xl border border-border/60 bg-background/50 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/10 transition-all resize-none"
                   />
                 </div>
 
-                <motion.button
-                  type="submit"
-                  className="btn-primary justify-center w-full"
-                  disabled={formState === "sending"}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
+                <Button type="submit" className="w-full" disabled={formState === "sending"}>
                   {formState === "sending" ? (
                     <>
                       <Loader2 size={16} className="animate-spin" />
@@ -250,9 +241,10 @@ export default function Contact() {
                       Send Message
                     </>
                   )}
-                </motion.button>
+                </Button>
               </form>
             )}
+            </Card>
           </motion.div>
         </div>
       </div>

@@ -1,7 +1,17 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Mail, Sparkles } from "lucide-react";
+import { ArrowDown, Brain, Briefcase, GraduationCap, Mail, Rocket, Sparkles, type LucideIcon } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { personalInfo, stats } from "@/data/portfolio";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+
+const statIcons: Record<string, LucideIcon> = {
+  "graduation-cap": GraduationCap,
+  briefcase: Briefcase,
+  rocket: Rocket,
+  brain: Brain,
+};
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -27,7 +37,12 @@ function Orb({ className }: { className: string }) {
 
 // Animated typing cursor
 function TypedText() {
-  const roles = ["Full Stack Developer", "React Enthusiast", "Problem Solver", "Open Source Contributor"];
+  const roles = [
+    "AI/ML & Backend Developer",
+    "Agentic AI Builder",
+    "Python & FastAPI Engineer",
+    "MCP & LLM Developer",
+  ];
   return (
     <motion.span
       className="gradient-text font-display font-extrabold"
@@ -66,14 +81,14 @@ export default function Hero() {
       >
         {/* Badge */}
         <motion.div variants={itemVariants} className="flex justify-center mb-8">
-          <div className="glass inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-muted-foreground border border-border/60">
+          <Badge variant="outline" className="px-4 py-2 text-sm">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
             </span>
             Open to opportunities
             <Sparkles size={13} className="text-primary" />
-          </div>
+          </Badge>
         </motion.div>
 
         {/* Name */}
@@ -106,35 +121,25 @@ export default function Hero() {
           variants={itemVariants}
           className="flex flex-wrap items-center justify-center gap-4 mb-14"
         >
-          <motion.button
+          <Button
+            size="lg"
             onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
-            className="btn-primary text-base"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
           >
             <Sparkles size={16} />
             View Projects
-          </motion.button>
-          <motion.a
-            href={personalInfo.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-outline text-base"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
-          >
-            <FaGithub size={16} />
-            GitHub Profile
-          </motion.a>
-          <motion.a
-            href={`mailto:${personalInfo.email}`}
-            className="btn-outline text-base"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
-          >
-            <Mail size={16} />
-            Say Hello
-          </motion.a>
+          </Button>
+          <Button variant="outline" size="lg" asChild>
+            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer">
+              <FaGithub size={16} />
+              GitHub Profile
+            </a>
+          </Button>
+          <Button variant="outline" size="lg" asChild>
+            <a href={`mailto:${personalInfo.email}`}>
+              <Mail size={16} />
+              Say Hello
+            </a>
+          </Button>
         </motion.div>
 
         {/* Social Links */}
@@ -164,20 +169,26 @@ export default function Hero() {
           variants={itemVariants}
           className="grid grid-cols-2 sm:grid-cols-4 gap-4"
         >
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              className="glass-card rounded-2xl px-4 py-5 text-center border border-border/50 hover:border-primary/30 transition-all duration-300 group"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9 + i * 0.1 }}
-              whileHover={{ y: -4 }}
-            >
-              <div className="text-3xl mb-1">{stat.icon}</div>
-              <div className="font-display text-2xl font-bold gradient-text">{stat.value}</div>
-              <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
-            </motion.div>
-          ))}
+          {stats.map((stat, i) => {
+            const StatIcon = statIcons[stat.icon] || Rocket;
+            return (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.9 + i * 0.1 }}
+                whileHover={{ y: -4 }}
+              >
+                <Card className="rounded-2xl px-4 py-5 text-center border-border/50 hover:border-primary/30 group">
+                  <div className="flex justify-center mb-2 text-primary">
+                    <StatIcon size={24} />
+                  </div>
+                  <div className="font-display text-2xl font-bold gradient-text">{stat.value}</div>
+                  <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
+                </Card>
+              </motion.div>
+            );
+          })}
         </motion.div>
       </motion.div>
 
