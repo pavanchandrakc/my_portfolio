@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { Mail, Code2, ArrowUp, FileText } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { personalInfo } from "@/data/portfolio";
@@ -28,7 +29,7 @@ export default function Footer() {
               <span className="font-display font-bold text-lg gradient-text">Pavan Chandra</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
-              A collection of work in AI/ML and backend development. Thanks for stopping by.
+              AI/ML & Backend Developer building scalable, data-driven systems and agentic AI workflows.
             </p>
           </div>
 
@@ -37,16 +38,17 @@ export default function Footer() {
             <h4 className="text-sm font-semibold mb-4 text-foreground">Connect</h4>
             <div className="flex flex-wrap items-center gap-5 mb-4">
               {socials.map(({ icon: Icon, href, label }) => (
-                <a
+                <motion.a
                   key={label}
                   href={href}
                   target={href.startsWith("mailto") ? "_self" : "_blank"}
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  whileHover={{ y: -2 }}
                 >
                   <Icon size={14} />
                   {label}
-                </a>
+                </motion.a>
               ))}
             </div>
             <Button variant="outline" size="sm" asChild>
@@ -64,17 +66,16 @@ export default function Footer() {
 
         <Separator />
         {/* Bottom Row */}
-        <div className="flex items-center justify-between gap-4 pt-8">
-          <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Pavan Chandra K C
-          </p>
-          <button
+        <div className="flex items-center justify-end pt-8">
+          <motion.button
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 rounded-lg border border-border/60 px-3 py-2 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+            className="p-2 rounded-xl glass border border-border/60 text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all"
+            whileHover={{ scale: 1.1, y: -2 }}
+            whileTap={{ scale: 0.95 }}
+            title="Back to top"
           >
             <ArrowUp size={16} />
-            Back to top
-          </button>
+          </motion.button>
         </div>
       </div>
     </footer>
