@@ -9,13 +9,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-to-r from-[#f3e5ab] to-[#e6cc8f] text-[#0a1628] shadow-[0_10px_24px_rgba(243,229,171,0.22)] hover:brightness-[1.04]",
+          "border border-[#E9E8F8]/30 bg-gradient-to-br from-[#E9E8F8] via-[#B8D0F4] to-[#8DB9F0] text-[#080B14] shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_10px_24px_rgba(141,185,240,0.26)] hover:brightness-[1.04]",
         outline:
-          "border border-[#faf6ee]/20 bg-[#faf6ee]/5 backdrop-blur-md text-[#faf6ee] hover:border-[#f3e5ab]/60 hover:bg-[#faf6ee]/10",
+          "border border-[#E9E8F8]/18 bg-gradient-to-br from-[#E9E8F8]/[0.08] to-[#8DB9F0]/[0.03] backdrop-blur-md text-[#E9E8F8] shadow-[inset_0_1px_0_rgba(233,232,248,0.08)] hover:border-[#8DB9F0]/60 hover:from-[#8DB9F0]/16 hover:to-[#E9E8F8]/[0.05]",
         ghost:
-          "text-muted-foreground hover:text-[#faf6ee] hover:bg-[#faf6ee]/10",
+          "text-muted-foreground hover:text-[#E9E8F8] hover:bg-[#E9E8F8]/10",
         secondary:
-          "bg-secondary text-[#faf6ee] hover:bg-secondary/80",
+          "bg-secondary text-[#E9E8F8] hover:bg-secondary/80",
       },
       size: {
         default: "h-10 px-5 py-2.5",
