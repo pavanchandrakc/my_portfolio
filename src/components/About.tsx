@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { User, MapPin, Coffee, Heart, Code, Zap } from "lucide-react";
+import { User, MapPin, Brain, Database, Code, Zap } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -14,10 +16,10 @@ const fadeUp = {
 };
 
 const highlights = [
-  { icon: Code, label: "Clean Code Advocate", color: "text-primary" },
-  { icon: Zap, label: "Fast & Performant Apps", color: "text-accent" },
-  { icon: Heart, label: "Passion-Driven Developer", color: "text-rose-400" },
-  { icon: Coffee, label: "Coffee-Powered", color: "text-amber-400" },
+  { icon: Code, label: "Agentic AI & LLMs", color: "text-primary" },
+  { icon: Zap, label: "FastAPI & Node.js APIs", color: "text-accent" },
+  { icon: Database, label: "PostgreSQL & AWS", color: "text-rose-400" },
+  { icon: Brain, label: "MCP & Evaluation", color: "text-amber-400" },
 ];
 
 export default function About() {
@@ -38,10 +40,10 @@ export default function About() {
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-border/60 text-xs font-medium text-muted-foreground mb-4">
+          <Badge variant="outline" className="mb-4">
             <User size={12} />
             ABOUT ME
-          </div>
+          </Badge>
           <h2 className="section-title mb-4">
             Crafting Code with{" "}
             <span className="gradient-text">Purpose</span>
@@ -86,7 +88,7 @@ export default function About() {
                 whileHover={{ scale: 1.05 }}
               >
                 <MapPin size={14} className="text-accent" />
-                <span className="text-sm font-medium">India 🇮🇳</span>
+                <span className="text-sm font-medium">{personalInfo.location}</span>
               </motion.div>
 
               {/* Floating badge — Status */}
@@ -121,10 +123,10 @@ export default function About() {
               {personalInfo.bio}
             </p>
             <p className="text-muted-foreground leading-relaxed mb-8">
-              When I'm not writing code, you'll find me exploring the latest in web technologies, 
-              contributing to open-source projects on GitHub, or brewing the perfect cup of coffee
-              to fuel my next build. I believe in continuous learning and sharing knowledge 
-              with the developer community.
+              Currently focused on building LLM-based agents, Model Context Protocol (MCP)
+              integrations, and resilient backend services with FastAPI, PostgreSQL, and AWS.
+              I enjoy debugging complex workflows from service logs and database schemas to
+              ship reliable, data-driven systems.
             </p>
 
             {/* Highlights Grid */}
@@ -146,26 +148,16 @@ export default function About() {
 
             {/* CTA */}
             <div className="flex flex-wrap gap-3">
-              <motion.a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-              >
-                View GitHub
-              </motion.a>
-              <motion.a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-outline"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-              >
-                Connect on LinkedIn
-              </motion.a>
+              <Button asChild>
+                <a href={personalInfo.github} target="_blank" rel="noopener noreferrer">
+                  View GitHub
+                </a>
+              </Button>
+              <Button variant="outline" asChild>
+                <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer">
+                  Connect on LinkedIn
+                </a>
+              </Button>
             </div>
           </motion.div>
         </div>
