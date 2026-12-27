@@ -27,7 +27,7 @@ export default function About() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="about" className="py-28 px-4 relative">
+    <section id="about" className="py-16 sm:py-24 px-4 relative overflow-hidden">
       {/* Background accent */}
       <div className="absolute right-0 top-1/2 -translate-y-1/2 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -68,7 +68,7 @@ export default function About() {
               <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary to-accent blur-2xl opacity-30 scale-110" />
               
               {/* Avatar */}
-              <div className="relative w-72 h-72 rounded-3xl overflow-hidden border-2 border-border/60 glass-card">
+              <div className="relative w-60 h-60 sm:w-72 sm:h-72 rounded-3xl overflow-hidden border-2 border-border/60 glass-card">
                 <img
                   src={`https://avatars.githubusercontent.com/pavanchandrakc?v=4`}
                   alt="Pavan Chandra K C"
@@ -81,7 +81,7 @@ export default function About() {
 
               {/* Floating badge — Location */}
               <motion.div
-                className="absolute -bottom-4 -left-6 glass border border-border/60 rounded-2xl px-4 py-3 flex items-center gap-2"
+                className="absolute -bottom-3 left-2 sm:-bottom-4 sm:-left-6 glass border border-border/60 rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center gap-2"
                 initial={{ opacity: 0, x: -20 }}
                 animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
                 transition={{ delay: 0.7 }}
@@ -93,7 +93,7 @@ export default function About() {
 
               {/* Floating badge — Status */}
               <motion.div
-                className="absolute -top-4 -right-6 glass border border-border/60 rounded-2xl px-4 py-3 flex items-center gap-2"
+                className="absolute -top-3 right-2 sm:-top-4 sm:-right-6 glass border border-border/60 rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center gap-2"
                 initial={{ opacity: 0, x: 20 }}
                 animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
                 transition={{ delay: 0.8 }}
@@ -130,7 +130,7 @@ export default function About() {
             </p>
 
             {/* Highlights Grid */}
-            <div className="grid grid-cols-2 gap-3 mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
               {highlights.map(({ icon: Icon, label, color }, i) => (
                 <motion.div
                   key={label}

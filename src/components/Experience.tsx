@@ -21,7 +21,7 @@ export default function Experience() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="experience" className="py-28 px-4 relative" ref={ref}>
+    <section id="experience" className="py-16 sm:py-24 px-4 relative overflow-hidden" ref={ref}>
       <div className="absolute left-0 bottom-1/4 w-80 h-80 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto">
@@ -57,7 +57,7 @@ export default function Experience() {
               whileHover={{ y: -4 }}
               className="flex"
             >
-              <Card className="p-7 hover:border-primary/40 flex flex-col w-full">
+              <Card className="p-5 sm:p-7 hover:border-primary/40 flex flex-col w-full">
                 <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
                   <div>
                     <h3 className="text-xl font-display font-bold text-foreground">
