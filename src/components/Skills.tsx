@@ -87,7 +87,7 @@ export default function Skills() {
       : skills.filter((s) => s.category === activeCategory);
 
   return (
-    <section id="skills" className="py-28 px-4 relative" ref={ref}>
+    <section id="skills" className="py-16 sm:py-24 px-4 relative overflow-hidden" ref={ref}>
       <div className="absolute left-0 top-1/3 w-80 h-80 bg-primary/6 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto">
@@ -126,7 +126,7 @@ export default function Skills() {
               variant={activeCategory === cat ? "default" : "outline"}
               size="sm"
               onClick={() => setActiveCategory(cat)}
-              className="rounded-full px-4 py-2 h-auto text-sm"
+              className="rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 h-auto text-xs sm:text-sm"
             >
               {cat}
             </Button>
