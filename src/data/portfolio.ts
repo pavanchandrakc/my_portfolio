@@ -5,15 +5,15 @@
 export const personalInfo = {
   name: "Pavan Chandra K C",
   title: "AI/ML & Backend Developer",
-  tagline: "I build LLM-based tools and the APIs around them, mostly with Python, FastAPI, and PostgreSQL.",
-  bio: "I studied computer science (AI/ML) and enjoy working where AI tools meet real applications. As a Technology Intern at Eli Lilly, I’ve worked on Python and FastAPI agents, PostgreSQL persistence, and evaluation. Before that, I contributed to full-stack applications at Techcanopy Software Labs.",
+  tagline: "Crafting LLM-powered agents, MCP integrations, and resilient backend services with Python, FastAPI, PostgreSQL & AWS.",
+  bio: "Computer Science (AI&ML) graduate skilled in Python, machine learning, and backend development with Node.js, PostgreSQL, and AWS. I build agentic AI systems using LLMs, prompt engineering, and Model Context Protocol (MCP), focusing on scalable, data-driven engineering.",
   email: "pavanchandra2599@gmail.com",
   phone: "+91 6366296702",
   location: "Bengaluru, India",
   github: "https://github.com/pavanchandrakc",
   linkedin: "https://www.linkedin.com/in/pavanchandra-k-c",
-  resumeUrl: "https://drive.google.com/file/d/1CUe7icAiJ6Lw88zJx9rvd5Suj9tUpevx/view?usp=sharing",
-  avatarUrl: "https://github.com/pavanchandrakc.png",
+  resumeUrl: "https://drive.google.com/file/d/1n6zXXkpn-YF38O8apUKf27cWTADOJp4R/view?usp=drive_link",
+  avatarUrl: "https://avatars.githubusercontent.com/u/pavanchandrakc?v=4",
 };
 
 export const skills = [
@@ -181,7 +181,7 @@ export const projects = [
     id: 2,
     title: "Soundscape AI",
     description:
-      "A machine-learning project for recognizing sounds and applying audio transformations.",
+      "Designed an AI-driven application for intelligent sound recognition and transformation using machine learning frameworks.",
     tech: ["Python", "Machine Learning"],
     github: "https://github.com/pavanchandrakc/soundscape-ai",
     live: "",
@@ -200,7 +200,7 @@ export const projects = [
     id: 3,
     title: "Weather Prediction System",
     description:
-      "A web app that uses machine-learning models to forecast weather and predict rain.",
+      "Developed a web app using machine learning models for weather forecasts and rain prediction.",
     tech: ["Python", "ML Libraries", "Web Technologies"],
     github: "https://github.com/pavanchandrakc",
     live: "",
@@ -224,8 +224,10 @@ export const experience = [
     location: "Bangalore",
     duration: "Aug 2026 – Present",
     points: [
-      "Built and extended a Python/FastAPI LLM agent, then tested response quality with prompt changes and an evaluation harness.",
-      "Designed PostgreSQL persistence, used S3 for file exchange, and debugged issues with service logs.",
+      "Built and extended an LLM-based agent using Python and FastAPI, applying prompt engineering and agentic AI workflows.",
+      "Designed PostgreSQL persistence and queried database schemas to support workflow automation and debugging.",
+      "Used AWS S3 for file exchange between the agent and backend services.",
+      "Used service logs and an LLM evaluation harness to debug defects and test response quality.",
     ],
     tech: ["Python", "FastAPI", "LLMs", "PostgreSQL", "AWS S3", "Agentic AI"],
   },
@@ -235,8 +237,9 @@ export const experience = [
     location: "Bengaluru",
     duration: "Nov 2025 – May 2026",
     points: [
-      "Contributed to frontend and backend features for full-stack applications using React.js and Node.js.",
-      "Worked with PostgreSQL and AWS services for data, storage, access management, and deployment.",
+      "Contributed to the design and development of full-stack applications across frontend and backend.",
+      "Applied modern practices in React.js, Node.js, and PostgreSQL to build scalable and efficient systems.",
+      "Gained practical exposure to AWS cloud services: secure storage, access management, and deployment.",
     ],
     tech: ["React.js", "Node.js", "PostgreSQL", "AWS"],
   },
