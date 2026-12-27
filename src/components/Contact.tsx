@@ -22,8 +22,8 @@ const contactLinks = [
     label: "Email",
     value: personalInfo.email,
     href: `mailto:${personalInfo.email}`,
-    color: "text-rose-400",
-    bg: "from-rose-500/10 to-pink-500/10 border-rose-500/20",
+    color: "text-[#a3e635]",
+    bg: "from-[#84cc16]/10 to-white/[0.03] border-[#a3e635]/25",
     description: "Best for project inquiries",
   },
   {
@@ -31,8 +31,8 @@ const contactLinks = [
     label: "GitHub",
     value: "pavanchandrakc",
     href: personalInfo.github,
-    color: "text-foreground",
-    bg: "from-gray-500/10 to-slate-500/10 border-gray-500/20",
+    color: "text-white",
+    bg: "from-white/[0.08] to-white/[0.02] border-white/15",
     description: "Check out my code & projects",
   },
   {
@@ -40,8 +40,8 @@ const contactLinks = [
     label: "LinkedIn",
     value: "pavanchandra-k-c",
     href: personalInfo.linkedin,
-    color: "text-blue-400",
-    bg: "from-blue-500/10 to-indigo-500/10 border-blue-500/20",
+    color: "text-[#a3e635]",
+    bg: "from-[#84cc16]/10 to-white/[0.03] border-[#a3e635]/25",
     description: "Let's connect professionally",
   },
 ];
@@ -69,7 +69,7 @@ export default function Contact() {
           </Badge>
           <h2 className="section-title mb-4">
             Let's Work{" "}
-            <span className="gradient-text">Together</span>
+            <span className="font-editorial gradient-text pr-1">Together</span>
           </h2>
           <p className="section-subtitle max-w-xl mx-auto">
             Have a project in mind? Want to collaborate? Or just want to say hi?

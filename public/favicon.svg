@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="navyBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#102038" />
-      <stop offset="100%" stop-color="#0A1628" />
+    <linearGradient id="midnightBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0F14" />
+      <stop offset="100%" stop-color="#05070A" />
     </linearGradient>
-    <linearGradient id="creamAccent" x1="14" y1="18" x2="50" y2="46" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FAF6EE" />
-      <stop offset="100%" stop-color="#F3E5AB" />
+    <linearGradient id="limeAccent" x1="14" y1="18" x2="50" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A3E635" />
+      <stop offset="100%" stop-color="#84CC16" />
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#navyBg)" stroke="#F3E5AB" stroke-opacity="0.35" stroke-width="2.5" />
-  <path d="M23 22L13 32L23 42" stroke="url(#creamAccent)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M41 22L51 32L41 42" stroke="url(#creamAccent)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M35 19L29 45" stroke="#E6CC8F" stroke-width="4" stroke-linecap="round" />
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#midnightBg)" stroke="#A3E635" stroke-opacity="0.45" stroke-width="2.5" />
+  <path d="M23 22L13 32L23 42" stroke="url(#limeAccent)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M41 22L51 32L41 42" stroke="url(#limeAccent)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M35 19L29 45" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
 </svg>

@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
@@ -59,6 +59,12 @@ function LoadingScreen({ onDone }: { onDone: () => void }) {
 
 export default function App() {
   const [loading, setLoading] = useState(true);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   return (
     <>
@@ -74,6 +80,10 @@ export default function App() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
           >
+            <motion.div
+              className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#84cc16] via-[#a3e635] to-white origin-left z-[60]"
+              style={{ scaleX }}
+            />
             <Navbar />
             <main>
               <Hero />

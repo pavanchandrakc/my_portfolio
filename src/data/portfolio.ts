@@ -17,34 +17,134 @@ export const personalInfo = {
 };
 
 export const skills = [
-  // Languages & Frontend
-  { name: "Python", category: "Language", icon: "code" },
-  { name: "JavaScript", category: "Language", icon: "zap" },
-  { name: "React.js", category: "Frontend", icon: "atom" },
-
   // AI/ML & Agentic AI
-  { name: "Machine Learning", category: "AI / ML", icon: "bot" },
-  { name: "LLM Agents", category: "AI / ML", icon: "brain" },
-  { name: "Prompt Engineering", category: "AI / ML", icon: "sparkles" },
-  { name: "Agentic AI Workflows", category: "AI / ML", icon: "workflow" },
-  { name: "Model Context Protocol (MCP)", category: "AI / ML", icon: "plug" },
-  { name: "LLM Evaluation", category: "AI / ML", icon: "bar-chart" },
+  {
+    name: "LLM Agents",
+    category: "AI / ML",
+    icon: "brain",
+    detail: "Built and extended LLM-based agents with agentic AI workflows at Eli Lilly.",
+    connectsTo: ["Python", "FastAPI", "Prompt Engineering", "LLM Evaluation"],
+  },
+  {
+    name: "Model Context Protocol (MCP)",
+    category: "AI / ML",
+    icon: "plug",
+    detail: "Built the Leave Management MCP Server connecting AI assistants to HR leave tools.",
+    connectsTo: ["Python", "FastAPI", "LLM Agents"],
+  },
+  {
+    name: "Prompt Engineering",
+    category: "AI / ML",
+    icon: "sparkles",
+    detail: "Designed structured prompts for reliable tool-calling and agentic workflows.",
+    connectsTo: ["LLM Agents", "LLM Evaluation"],
+  },
+  {
+    name: "Agentic AI Workflows",
+    category: "AI / ML",
+    icon: "workflow",
+    detail: "Orchestrated multi-step agent pipelines with persistence and file exchange.",
+    connectsTo: ["LLM Agents", "PostgreSQL", "AWS (S3, IAM)"],
+  },
+  {
+    name: "LLM Evaluation",
+    category: "AI / ML",
+    icon: "bar-chart",
+    detail: "Used an LLM evaluation harness and service logs to test response quality and debug defects.",
+    connectsTo: ["LLM Agents", "Log & DB Debugging"],
+  },
+  {
+    name: "Machine Learning",
+    category: "AI / ML",
+    icon: "bot",
+    detail: "Applied ML frameworks in Soundscape AI and Weather Prediction System.",
+    connectsTo: ["Python"],
+  },
 
   // Backend & APIs
-  { name: "FastAPI", category: "Backend", icon: "rocket" },
-  { name: "Node.js", category: "Backend", icon: "server" },
-  { name: "REST APIs", category: "Backend", icon: "link" },
+  {
+    name: "FastAPI",
+    category: "Backend",
+    icon: "rocket",
+    detail: "Built scalable Python backend services for LLM agents and MCP servers.",
+    connectsTo: ["Python", "REST APIs", "PostgreSQL", "LLM Agents"],
+  },
+  {
+    name: "Node.js",
+    category: "Backend",
+    icon: "server",
+    detail: "Developed full-stack backend services at Techcanopy Software Labs.",
+    connectsTo: ["JavaScript", "React.js", "REST APIs", "PostgreSQL"],
+  },
+  {
+    name: "REST APIs",
+    category: "Backend",
+    icon: "link",
+    detail: "Designed and integrated REST APIs with robust error handling.",
+    connectsTo: ["FastAPI", "Node.js"],
+  },
 
-  // Databases
-  { name: "PostgreSQL", category: "Database", icon: "database" },
+  // Languages & Frontend
+  {
+    name: "Python",
+    category: "Language",
+    icon: "code",
+    detail: "Primary language for AI/ML, FastAPI services, MCP servers, and scripting.",
+    connectsTo: ["FastAPI", "LLM Agents", "Machine Learning", "Model Context Protocol (MCP)"],
+  },
+  {
+    name: "JavaScript",
+    category: "Language",
+    icon: "zap",
+    detail: "Application logic across React.js frontends and Node.js backends.",
+    connectsTo: ["React.js", "Node.js"],
+  },
+  {
+    name: "React.js",
+    category: "Frontend",
+    icon: "atom",
+    detail: "Built responsive user interfaces for full-stack web applications.",
+    connectsTo: ["JavaScript", "Node.js"],
+  },
 
-  // Cloud & DevOps
-  { name: "AWS (S3, IAM)", category: "Cloud & DevOps", icon: "cloud" },
-  { name: "Containerization", category: "Cloud & DevOps", icon: "container" },
+  // Databases & Cloud
+  {
+    name: "PostgreSQL",
+    category: "Database",
+    icon: "database",
+    detail: "Designed schemas, persistence layers, and queries for workflow automation & debugging.",
+    connectsTo: ["FastAPI", "Node.js", "Agentic AI Workflows", "Log & DB Debugging"],
+  },
+  {
+    name: "AWS (S3, IAM)",
+    category: "Cloud & DevOps",
+    icon: "cloud",
+    detail: "Configured S3 for agent-backend file exchange and IAM for secure access management.",
+    connectsTo: ["Agentic AI Workflows", "Containerization"],
+  },
+  {
+    name: "Containerization",
+    category: "Cloud & DevOps",
+    icon: "container",
+    detail: "Packaged services and configured deployments for consistent runtime environments.",
+    connectsTo: ["FastAPI", "AWS (S3, IAM)"],
+  },
 
   // Tools & Practices
-  { name: "Git", category: "Tools", icon: "git-branch" },
-  { name: "Log & DB Debugging", category: "Tools", icon: "search" },
+  {
+    name: "Git",
+    category: "Tools",
+    icon: "git-branch",
+    detail: "Branching, pull requests, and version control across team and personal projects.",
+    connectsTo: ["Log & DB Debugging"],
+  },
+  {
+    name: "Log & DB Debugging",
+    category: "Tools",
+    icon: "search",
+    detail: "Root-cause analysis using service logs and PostgreSQL database inspection.",
+    connectsTo: ["PostgreSQL", "LLM Evaluation"],
+  },
 ];
 
 export const skillCategories = [
@@ -70,6 +170,12 @@ export const projects = [
     featured: true,
     category: "AI / ML",
     highlights: ["HR leave workflows", "MCP tool integration", "FastAPI backend"],
+    architecture: [
+      "AI Assistant (Claude / Client)",
+      "MCP Tool Router",
+      "FastAPI Service Layer",
+      "HR Leave & Holiday Engine",
+    ],
   },
   {
     id: 2,
@@ -83,6 +189,12 @@ export const projects = [
     featured: true,
     category: "AI / ML",
     highlights: ["Sound recognition", "Audio transformation", "ML-driven pipeline"],
+    architecture: [
+      "Audio Input Stream",
+      "Feature Extraction",
+      "ML Recognition Model",
+      "Sound Transformation Output",
+    ],
   },
   {
     id: 3,
@@ -96,6 +208,12 @@ export const projects = [
     featured: false,
     category: "Full Stack",
     highlights: ["Weather forecasting", "Rain prediction", "ML web app"],
+    architecture: [
+      "Weather Parameters Input",
+      "ML Forecast Pipeline",
+      "Rain Classification Model",
+      "Interactive Web UI",
+    ],
   },
 ];
 

@@ -24,7 +24,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <Code2 size={18} className="text-[#0a1628]" />
+                <Code2 size={18} className="text-[#05070a]" />
               </div>
               <span className="font-display font-bold text-lg gradient-text">Pavan Chandra</span>
             </div>

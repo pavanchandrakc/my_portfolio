@@ -5,6 +5,7 @@ import { User, MapPin, Brain, Database, Code, Zap } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -16,10 +17,10 @@ const fadeUp = {
 };
 
 const highlights = [
-  { icon: Code, label: "Agentic AI & LLMs", color: "text-primary" },
-  { icon: Zap, label: "FastAPI & Node.js APIs", color: "text-accent" },
-  { icon: Database, label: "PostgreSQL & AWS", color: "text-rose-400" },
-  { icon: Brain, label: "MCP & Evaluation", color: "text-amber-400" },
+  { icon: Code, label: "Agentic AI & LLMs", color: "text-[#a3e635]" },
+  { icon: Zap, label: "FastAPI & Node.js APIs", color: "text-white" },
+  { icon: Database, label: "PostgreSQL & AWS", color: "text-[#a3e635]" },
+  { icon: Brain, label: "MCP & Evaluation", color: "text-white" },
 ];
 
 export default function About() {
@@ -46,7 +47,7 @@ export default function About() {
           </Badge>
           <h2 className="section-title mb-4">
             Crafting Code with{" "}
-            <span className="gradient-text">Purpose</span>
+            <span className="font-editorial gradient-text pr-1">Purpose</span>
           </h2>
           <p className="section-subtitle max-w-xl mx-auto">
             Get to know the developer behind the keyboard
@@ -134,14 +135,15 @@ export default function About() {
               {highlights.map(({ icon: Icon, label, color }, i) => (
                 <motion.div
                   key={label}
-                  className="glass-card border border-border/50 rounded-xl px-4 py-3 flex items-center gap-3 hover:border-primary/30 transition-all duration-300"
                   initial={{ opacity: 0, x: -10 }}
                   animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
                   transition={{ delay: 0.5 + i * 0.1 }}
                   whileHover={{ x: 4 }}
                 >
-                  <Icon size={16} className={color} />
-                  <span className="text-sm font-medium">{label}</span>
+                  <SpotlightCard className="rounded-xl px-4 py-3 flex items-center gap-3 hover:border-primary/35">
+                    <Icon size={16} className={color} />
+                    <span className="text-sm font-medium">{label}</span>
+                  </SpotlightCard>
                 </motion.div>
               ))}
             </div>
