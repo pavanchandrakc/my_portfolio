@@ -42,8 +42,8 @@ export default function Navbar() {
           <div
             className={`mx-auto flex max-w-[1220px] items-center justify-between rounded-[24px] sm:rounded-[28px] border backdrop-blur-xl transition-all duration-300 ${
               scrolled
-                ? "border-white/12 bg-[#0B0F14]/92 px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-[0_12px_35px_rgba(0,0,0,0.5)]"
-                : "border-white/12 bg-[#0B0F14]/85 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-[0_12px_35px_rgba(0,0,0,0.4)]"
+                ? "border-white/12 bg-[#0B0B0C]/90 px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-[0_12px_35px_rgba(0,0,0,0.55)]"
+                : "border-white/12 bg-[#0B0B0C]/82 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-[0_12px_35px_rgba(0,0,0,0.45)]"
             }`}
           >
             <motion.button
@@ -51,8 +51,8 @@ export default function Navbar() {
               className="flex items-center gap-3 group"
               whileHover={{ scale: 1.01 }}
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#84cc16] to-[#a3e635] shadow-[0_8px_18px_rgba(132,204,22,0.28)]">
-                <span className="font-mono text-[18px] font-black leading-none text-[#05070a]">&lt;/&gt;</span>
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#D5F861] to-[#C6F432] shadow-[0_8px_18px_rgba(198,244,50,0.28)]">
+                <span className="font-mono text-[18px] font-black leading-none text-[#0B0B0C]">&lt;/&gt;</span>
               </div>
               <span className="font-display text-[1.1rem] font-bold tracking-tight text-white">
                 Pavan Chandra
@@ -79,7 +79,7 @@ export default function Navbar() {
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 shadow-sm transition-all duration-200 hover:border-[#a3e635]/60 hover:bg-white/10 hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 shadow-sm transition-all duration-200 hover:border-[#C6F432]/60 hover:bg-white/10 hover:text-white"
                 whileHover={{ scale: 1.06, rotate: -4 }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -91,7 +91,7 @@ export default function Navbar() {
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 shadow-sm transition-all duration-200 hover:border-[#a3e635]/60 hover:bg-white/10 hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 shadow-sm transition-all duration-200 hover:border-[#C6F432]/60 hover:bg-white/10 hover:text-white"
                 whileHover={{ scale: 1.06, rotate: 4 }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -101,7 +101,7 @@ export default function Navbar() {
               </motion.a>
               <motion.a
                 href={`mailto:${personalInfo.email}`}
-                className="ml-1 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#84cc16] to-[#a3e635] px-5 py-3 text-sm font-semibold text-[#05070a] shadow-[0_12px_28px_rgba(132,204,22,0.28)] transition-all duration-200 hover:brightness-[1.05]"
+                className="ml-1 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#D5F861] to-[#C6F432] px-5 py-3 text-sm font-semibold text-[#0B0B0C] shadow-[0_12px_28px_rgba(198,244,50,0.28)] transition-all duration-200 hover:brightness-[1.05]"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.9 }}
@@ -131,7 +131,7 @@ export default function Navbar() {
       >
         <div className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={() => setMobileOpen(false)} />
         <motion.div
-          className="absolute top-24 left-3 right-3 rounded-[24px] border border-white/12 bg-[#0B0F14]/95 p-5 shadow-[0_12px_32px_rgba(0,0,0,0.6)]"
+          className="absolute top-24 left-3 right-3 rounded-[24px] border border-white/12 bg-[#0B0B0C]/95 p-5 shadow-[0_12px_32px_rgba(0,0,0,0.6)]"
           initial={{ opacity: 0, y: -20, scale: 0.95 }}
           animate={mobileOpen ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -20, scale: 0.95 }}
           transition={{ duration: 0.2 }}

@@ -163,11 +163,13 @@ export default function Hero() {
           ))}
         </motion.div>
 
-        {/* Stats */}
+        {/* Stats with upward Lime Glow */}
         <motion.div
           variants={itemVariants}
-          className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"
+          className="relative"
         >
+          <div className="pointer-events-none absolute -inset-x-6 -top-10 -bottom-6 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(198,244,50,0.24)_0%,rgba(198,244,50,0.06)_45%,transparent_72%)] blur-2xl" />
+          <div className="relative grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
           {stats.map((stat, i) => {
             const StatIcon = statIcons[stat.icon] || Rocket;
             return (
@@ -190,6 +192,7 @@ export default function Hero() {
               </motion.div>
             );
           })}
+          </div>
         </motion.div>
       </motion.div>
 

@@ -67,15 +67,15 @@ export default function Experience() {
                   onClick={() => setActiveIdx(i)}
                   className={`w-full text-left rounded-2xl border p-4 sm:p-5 transition-all duration-300 cursor-pointer flex items-center justify-between gap-3 ${
                     isSelected
-                      ? "border-[#a3e635]/60 bg-[#0d141c] shadow-[0_12px_32px_rgba(132,204,22,0.12)]"
-                      : "border-border/50 glass-card hover:border-[#a3e635]/30"
+                      ? "border-[#C6F432]/60 bg-[#131410] shadow-[0_12px_32px_rgba(198,244,50,0.12)]"
+                      : "border-border/50 glass-card hover:border-[#C6F432]/30"
                   }`}
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 mb-1">
                       <span
                         className={`h-2 w-2 rounded-full ${
-                          isSelected ? "bg-[#a3e635]" : "bg-muted-foreground/40"
+                          isSelected ? "bg-[#C6F432]" : "bg-muted-foreground/40"
                         }`}
                       />
                       <span className="text-xs font-mono text-primary">{exp.duration}</span>
@@ -90,7 +90,7 @@ export default function Experience() {
                   <ChevronRight
                     size={18}
                     className={`flex-shrink-0 transition-transform duration-300 ${
-                      isSelected ? "text-[#a3e635] translate-x-0.5" : "text-muted-foreground"
+                      isSelected ? "text-[#C6F432] translate-x-0.5" : "text-muted-foreground"
                     }`}
                   />
                 </button>

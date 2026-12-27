@@ -17,9 +17,9 @@ const fadeUp = {
 };
 
 const highlights = [
-  { icon: Code, label: "Agentic AI & LLMs", color: "text-[#a3e635]" },
+  { icon: Code, label: "Agentic AI & LLMs", color: "text-[#C6F432]" },
   { icon: Zap, label: "FastAPI & Node.js APIs", color: "text-white" },
-  { icon: Database, label: "PostgreSQL & AWS", color: "text-[#a3e635]" },
+  { icon: Database, label: "PostgreSQL & AWS", color: "text-[#C6F432]" },
   { icon: Brain, label: "MCP & Evaluation", color: "text-white" },
 ];
 

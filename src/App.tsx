@@ -81,7 +81,7 @@ export default function App() {
             transition={{ duration: 0.5 }}
           >
             <motion.div
-              className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#84cc16] via-[#a3e635] to-white origin-left z-[60]"
+              className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#C6F432] via-[#E2FA8D] to-white origin-left z-[60]"
               style={{ scaleX }}
             />
             <Navbar />

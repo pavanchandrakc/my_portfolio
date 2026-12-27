@@ -22,8 +22,8 @@ const contactLinks = [
     label: "Email",
     value: personalInfo.email,
     href: `mailto:${personalInfo.email}`,
-    color: "text-[#a3e635]",
-    bg: "from-[#84cc16]/10 to-white/[0.03] border-[#a3e635]/25",
+    color: "text-[#C6F432]",
+    bg: "from-[#C6F432]/10 to-white/[0.03] border-[#C6F432]/25",
     description: "Best for project inquiries",
   },
   {
@@ -40,8 +40,8 @@ const contactLinks = [
     label: "LinkedIn",
     value: "pavanchandra-k-c",
     href: personalInfo.linkedin,
-    color: "text-[#a3e635]",
-    bg: "from-[#84cc16]/10 to-white/[0.03] border-[#a3e635]/25",
+    color: "text-[#C6F432]",
+    bg: "from-[#C6F432]/10 to-white/[0.03] border-[#C6F432]/25",
     description: "Let's connect professionally",
   },
 ];

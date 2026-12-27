@@ -19,9 +19,9 @@ const fadeUp = {
 };
 
 const categoryColors: Record<string, string> = {
-  "AI / ML": "bg-[#84cc16]/15 text-[#a3e635] border-[#a3e635]/35",
+  "AI / ML": "bg-[#C6F432]/15 text-[#C6F432] border-[#C6F432]/35",
   Frontend: "bg-white/10 text-white border-white/25",
-  "Full Stack": "bg-[#84cc16]/10 text-[#a3e635] border-[#84cc16]/30",
+  "Full Stack": "bg-[#C6F432]/10 text-[#C6F432] border-[#C6F432]/30",
   Backend: "bg-white/10 text-white border-white/25",
 };
 
@@ -103,7 +103,7 @@ export default function Projects() {
                   className="group w-full flex flex-col cursor-pointer hover:border-primary/45"
                 >
                   {/* Top accent bar */}
-                  <div className="h-1 w-full bg-gradient-to-r from-[#84cc16] via-[#a3e635] to-white/60" />
+                  <div className="h-1 w-full bg-gradient-to-r from-[#C6F432] via-[#E2FA8D] to-white/60" />
 
                   <div className="p-6 flex flex-col flex-1">
                     {/* Header row */}
@@ -228,7 +228,7 @@ export default function Projects() {
       >
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-white/15 bg-[#0B0F14] p-6 sm:p-8 shadow-[0_24px_70px_rgba(0,0,0,0.75)] focus:outline-none">
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-white/15 bg-[#0B0B0C] p-6 sm:p-8 shadow-[0_24px_70px_rgba(0,0,0,0.75)] focus:outline-none">
             {selectedProject && (
               <>
                 <div className="flex items-start justify-between gap-4 mb-4">
@@ -262,7 +262,7 @@ export default function Projects() {
                   <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
                     {selectedProject.architecture.map((node, idx) => (
                       <div key={node} className="flex items-center gap-2">
-                        <div className="rounded-xl border border-[#a3e635]/30 bg-white/[0.04] px-3 py-2 text-xs font-medium text-foreground flex-1 sm:flex-initial">
+                        <div className="rounded-xl border border-[#C6F432]/30 bg-white/[0.04] px-3 py-2 text-xs font-medium text-foreground flex-1 sm:flex-initial">
                           {node}
                         </div>
                         {idx < selectedProject.architecture.length - 1 && (

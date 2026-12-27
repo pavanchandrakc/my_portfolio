@@ -195,19 +195,19 @@ export default function Skills() {
                           whileTap={{ scale: 0.97 }}
                           className={`group relative inline-flex items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 text-left transition-all duration-200 cursor-pointer ${
                             isSelected
-                              ? "border-[#a3e635]/70 bg-gradient-to-br from-[#a3e635]/25 via-[#84cc16]/15 to-[#05070a]/90 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_28px_rgba(132,204,22,0.22)]"
+                              ? "border-[#C6F432]/75 bg-gradient-to-br from-[#C6F432]/25 via-[#C6F432]/14 to-[#0B0B0C]/90 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_28px_rgba(198,244,50,0.22)]"
                               : isConnected
-                                ? "border-[#a3e635]/40 bg-gradient-to-br from-[#84cc16]/12 to-white/[0.02] text-white/95 shadow-[0_0_20px_rgba(132,204,22,0.1)]"
-                                : "border-white/10 bg-gradient-to-br from-white/[0.04] to-transparent text-muted-foreground hover:text-foreground hover:border-[#a3e635]/35"
+                                ? "border-[#C6F432]/45 bg-gradient-to-br from-[#C6F432]/12 to-white/[0.02] text-white/95 shadow-[0_0_20px_rgba(198,244,50,0.12)]"
+                                : "border-white/10 bg-gradient-to-br from-white/[0.04] to-transparent text-muted-foreground hover:text-foreground hover:border-[#C6F432]/35"
                           }`}
                         >
                           <SkillIcon
                             size={16}
                             className={
                               isSelected
-                                ? "text-[#a3e635]"
+                                ? "text-[#C6F432]"
                                 : isConnected
-                                  ? "text-[#bef264]"
+                                  ? "text-[#E2FA8D]"
                                   : "text-primary/80 group-hover:text-primary"
                             }
                           />
@@ -215,7 +215,7 @@ export default function Skills() {
                             {skill.name}
                           </span>
                           {isConnected && !isSelected && (
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#a3e635]" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#C6F432]" />
                           )}
                         </motion.button>
                       );
@@ -228,7 +228,7 @@ export default function Skills() {
 
           {/* Right: Live Skill Inspector */}
           <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <SpotlightCard className="p-6 border-[#a3e635]/25">
+            <SpotlightCard className="p-6 border-[#C6F432]/30">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={selectedSkill.name}
@@ -238,7 +238,7 @@ export default function Skills() {
                   transition={{ duration: 0.2 }}
                 >
                   <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#84cc16] to-[#a3e635] text-[#05070a] shadow-lg">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#D5F861] to-[#C6F432] text-[#0B0B0C] shadow-lg">
                       <SelectedIcon size={22} />
                     </div>
                     <Badge variant="outline" className="font-mono text-[11px]">
@@ -263,7 +263,7 @@ export default function Skills() {
                           key={target}
                           type="button"
                           onClick={() => setSelectedSkillName(target)}
-                          className="text-xs font-medium px-2.5 py-1 rounded-lg border border-[#a3e635]/25 bg-[#84cc16]/10 text-[#a3e635] hover:bg-[#84cc16]/20 transition-colors cursor-pointer"
+                          className="text-xs font-medium px-2.5 py-1 rounded-lg border border-[#C6F432]/30 bg-[#C6F432]/10 text-[#C6F432] hover:bg-[#C6F432]/20 transition-colors cursor-pointer"
                         >
                           {target}
                         </button>
@@ -278,8 +278,8 @@ export default function Skills() {
 
         {/* Subtle Continuous Tech Marquee */}
         <div className="relative overflow-hidden py-3 border-y border-border/40">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#05070a] to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#05070a] to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#0B0B0C] to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#0B0B0C] to-transparent z-10" />
           <motion.div
             className="flex gap-4 w-max"
             animate={{ x: ["0%", "-50%"] }}
