@@ -4,6 +4,7 @@ import { ArrowDown, Mail, MapPin, Sparkles } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { personalInfo } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
+import { type StageTab } from "@/App";
 
 const roles = [
   "AI/ML Developer",
@@ -62,7 +63,7 @@ function NotebookRoleFlip() {
   );
 }
 
-export default function Hero() {
+export default function Hero({ onSelectTab }: { onSelectTab: (tab: StageTab) => void }) {
   const scrollToDoors = () => {
     document.querySelector("#doors")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -188,7 +189,7 @@ export default function Hero() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => document.querySelector("#experience")?.scrollIntoView({ behavior: "smooth" })}
+                    onClick={() => onSelectTab("experience")}
                     className="rounded-full border border-[#E9E8F8]/20 bg-[#080B14]/75 backdrop-blur-md px-3 py-1.5 text-[11px] font-medium text-[#E9E8F8] hover:border-[#8DB9F0] hover:text-[#8DB9F0] transition-colors cursor-pointer"
                   >
                     My story →

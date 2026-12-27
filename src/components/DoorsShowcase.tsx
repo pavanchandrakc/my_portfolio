@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, Brain, Cpu, Database, FolderGit2, Server, Spar
 import { projects } from "@/data/portfolio";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { type StageTab } from "@/App";
 
 interface DoorItem {
   id: string;
@@ -15,7 +16,7 @@ interface DoorItem {
   summary: string;
   bullets: string[];
   tags: string[];
-  targetSection: string;
+  targetTab: StageTab;
 }
 
 const doors: DoorItem[] = [
@@ -34,7 +35,7 @@ const doors: DoorItem[] = [
       "Tested response quality and debugged defects using an LLM evaluation harness.",
     ],
     tags: ["LLM Agents", "Model Context Protocol", "Prompt Engineering", "LLM Evaluation"],
-    targetSection: "#skills",
+    targetTab: "skills",
   },
   {
     id: "backend",
@@ -51,7 +52,7 @@ const doors: DoorItem[] = [
       "Performed root-cause analysis using service logs and structured API diagnostics.",
     ],
     tags: ["Python", "FastAPI", "Node.js", "REST APIs", "React.js"],
-    targetSection: "#skills",
+    targetTab: "skills",
   },
   {
     id: "cloud-data",
@@ -68,7 +69,7 @@ const doors: DoorItem[] = [
       "Configured AWS IAM access management and containerized deployments.",
     ],
     tags: ["PostgreSQL", "AWS S3", "AWS IAM", "Containerization", "Git"],
-    targetSection: "#experience",
+    targetTab: "experience",
   },
   {
     id: "projects",
@@ -81,11 +82,15 @@ const doors: DoorItem[] = [
       "End-to-end projects combining AI/ML models, MCP integrations, and web interfaces.",
     bullets: projects.map((p) => `${p.title} — ${p.description}`),
     tags: ["Leave Management MCP", "Soundscape AI", "Weather Prediction"],
-    targetSection: "#projects",
+    targetTab: "projects",
   },
 ];
 
-export default function DoorsShowcase() {
+export default function DoorsShowcase({
+  onSelectTab,
+}: {
+  onSelectTab: (tab: StageTab) => void;
+}) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [activeDoor, setActiveDoor] = useState<DoorItem | null>(null);
 
@@ -227,15 +232,13 @@ export default function DoorsShowcase() {
                   </p>
                   <Button
                     onClick={() => {
-                      const target = activeDoor.targetSection;
+                      const target = activeDoor.targetTab;
                       setActiveDoor(null);
-                      setTimeout(() => {
-                        document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
-                      }, 100);
+                      onSelectTab(target);
                     }}
                   >
                     <Cpu size={15} />
-                    Jump to Full Section
+                    Open in Studio Stage
                   </Button>
                 </div>
 

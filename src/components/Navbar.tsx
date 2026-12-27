@@ -1,20 +1,28 @@
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { useState } from "react";
-import { Menu, X, Mail, Search } from "lucide-react";
+import { Menu, X, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { personalInfo } from "@/data/portfolio";
 
-const navLinks = [
+import { type StageTab } from "@/App";
+
+const navLinks: { label: string; href?: string; tab?: StageTab }[] = [
   { label: "Home", href: "#home" },
   { label: "Doors", href: "#doors" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
+  { label: "About", tab: "about" },
+  { label: "Skills", tab: "skills" },
+  { label: "Experience", tab: "experience" },
+  { label: "Projects", tab: "projects" },
   { label: "Contact", href: "#contact" },
 ];
 
-export default function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
+export default function Navbar({
+  activeTab,
+  onSelectTab,
+}: {
+  activeTab: StageTab;
+  onSelectTab: (tab: StageTab) => void;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { scrollY } = useScroll();
@@ -23,10 +31,15 @@ export default function Navbar({ onOpenCommand }: { onOpenCommand: () => void })
     setScrolled(latest > 50);
   });
 
-  const handleNav = (href: string) => {
+  const handleNav = (link: (typeof navLinks)[number]) => {
     setMobileOpen(false);
-    const el = document.querySelector(href);
-    el?.scrollIntoView({ behavior: "smooth" });
+    if (link.tab) {
+      onSelectTab(link.tab);
+      return;
+    }
+    if (link.href) {
+      document.querySelector(link.href)?.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
@@ -48,7 +61,7 @@ export default function Navbar({ onOpenCommand }: { onOpenCommand: () => void })
             }`}
           >
             <motion.button
-              onClick={() => handleNav("#home")}
+              onClick={() => handleNav({ label: "Home", href: "#home" })}
               className="flex items-center gap-3 group"
               whileHover={{ scale: 1.01 }}
             >
@@ -61,33 +74,28 @@ export default function Navbar({ onOpenCommand }: { onOpenCommand: () => void })
             </motion.button>
 
             <nav className="hidden md:flex items-center gap-1 rounded-full bg-[#E9E8F8]/5 px-2 py-1.5 border border-[#E9E8F8]/10">
-              {navLinks.map((link, i) => (
-                <motion.button
-                  key={link.label}
-                  onClick={() => handleNav(link.href)}
-                  className="px-4 py-2.5 rounded-full text-[0.95rem] font-medium text-[#E9E8F8]/75 transition-all duration-200 hover:text-[#E9E8F8] hover:bg-[#E9E8F8]/8"
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.08 + 0.3 }}
-                >
-                  {link.label}
-                </motion.button>
-              ))}
+              {navLinks.map((link, i) => {
+                const isTabActive = link.tab && activeTab === link.tab;
+                return (
+                  <motion.button
+                    key={link.label}
+                    onClick={() => handleNav(link)}
+                    className={`px-4 py-2.5 rounded-full text-[0.95rem] font-medium transition-all duration-200 cursor-pointer ${
+                      isTabActive
+                        ? "bg-[#8DB9F0]/18 text-[#8DB9F0]"
+                        : "text-[#E9E8F8]/75 hover:text-[#E9E8F8] hover:bg-[#E9E8F8]/8"
+                    }`}
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.08 + 0.3 }}
+                  >
+                    {link.label}
+                  </motion.button>
+                );
+              })}
             </nav>
 
-            <div className="hidden md:flex items-center gap-2.5">
-              <button
-                type="button"
-                onClick={onOpenCommand}
-                className="inline-flex items-center gap-2 rounded-full border border-[#E9E8F8]/14 bg-[#E9E8F8]/5 px-3.5 py-2 text-xs font-mono text-[#E9E8F8]/75 hover:border-[#8DB9F0]/60 hover:text-[#E9E8F8] transition-all cursor-pointer"
-                title="Quick Command Palette (Ctrl+K)"
-              >
-                <Search size={13} className="text-[#8DB9F0]" />
-                <span>Jump</span>
-                <kbd className="rounded bg-[#E9E8F8]/10 px-1.5 py-0.5 text-[10px] text-[#E9E8F8]/65">
-                  ⌘K
-                </kbd>
-              </button>
+            <div className="hidden md:flex items-center gap-3">
               <motion.a
                 href={personalInfo.github}
                 target="_blank"
@@ -153,8 +161,8 @@ export default function Navbar({ onOpenCommand }: { onOpenCommand: () => void })
             {navLinks.map((link) => (
               <button
                 key={link.label}
-                onClick={() => handleNav(link.href)}
-                className="px-4 py-3 rounded-xl text-left text-sm font-medium text-white/75 hover:text-white hover:bg-white/10 transition-all"
+                onClick={() => handleNav(link)}
+                className="px-4 py-3 rounded-xl text-left text-sm font-medium text-[#E9E8F8]/80 hover:text-[#E9E8F8] hover:bg-[#E9E8F8]/10 transition-all"
               >
                 {link.label}
               </button>
