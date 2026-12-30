@@ -1,59 +1,127 @@
-import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef, useState } from "react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
-import { personalInfo, projects } from "@/data/portfolio";
+import { projects } from "@/data/portfolio";
 
 export default function Projects() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const [expandedId, setExpandedId] = useState<number | null>(null);
+
   return (
-    <section id="projects" className="scroll-mt-24 px-5 py-10 sm:px-8 sm:py-12 lg:flex lg:min-h-[calc(100svh-8.125rem)] lg:flex-col lg:justify-center lg:py-8">
-      <div className="mx-auto max-w-6xl">
-        <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-[#8DB9F0]">
-          Projects
-        </p>
-        <h2 className="section-title mb-3">Selected work</h2>
-        <p className="mb-8 max-w-2xl text-sm leading-6 text-[#E9E8F8]/60 sm:text-base">
-          A few things I’ve built while exploring machine learning and backend development.
-        </p>
+    <section
+      id="work"
+      ref={ref}
+      className="relative px-6 py-16 md:px-10 md:py-20 lg:px-12 lg:py-24"
+    >
+      <div className="mx-auto w-full max-w-6xl">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          transition={{ duration: 0.45 }}
+        >
+          <p className="eyebrow">Selected work</p>
+          <h2 className="section-heading max-w-3xl">
+            Projects built across AI agents, MCP tooling, and web systems.
+          </h2>
+        </motion.div>
 
-        <div className="grid gap-3 lg:grid-cols-3">
-          {projects.map((project) => {
-            const hasProjectRepo =
-              project.github && project.github !== personalInfo.github;
-
+        <div className="mt-10 grid gap-5">
+          {projects.map((project, index) => {
+            const isExpanded = expandedId === project.id;
             return (
-              <article
+              <motion.article
                 key={project.id}
-                className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+                className="surface-card rounded-2xl p-6 md:p-8"
               >
-                <p className="text-xs text-[#8DB9F0]">{project.category}</p>
-                <h3 className="mt-1.5 text-base font-semibold leading-snug text-[#E9E8F8]">
-                  {project.title}
-                </h3>
-                <p className="mt-2 text-sm leading-5 text-[#E9E8F8]/65">
-                  {project.description}
-                </p>
-                <ul className="mt-3 flex flex-wrap gap-1.5">
-                  {project.tech.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-md border border-white/10 px-2 py-1 text-[11px] text-[#E9E8F8]/55"
+                <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+                  <div className="flex-1">
+                    <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#6a6660]">
+                      <span>0{index + 1}</span>
+                      <span>·</span>
+                      <span className="uppercase tracking-[0.18em]">
+                        {project.category}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-3 text-xl font-medium tracking-tight text-[#f5f3ee] md:text-2xl">
+                      {project.title}
+                    </h3>
+
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#a8a39c] md:text-[15px]">
+                      {project.description}
+                    </p>
+
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {project.tech.map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-full border border-[#f5f3ee]/10 bg-[#f5f3ee]/[0.03] px-3 py-1 font-mono text-[11px] text-[#a8a39c]"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex shrink-0 flex-wrap items-center gap-2 md:flex-col md:items-end">
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#f5f3ee]/14 bg-[#050505]/70 px-4 py-2 text-xs font-medium text-[#f5f3ee] transition-colors hover:border-[#f5f3ee]/32 hover:bg-[#141414]"
+                      >
+                        <FaGithub size={13} />
+                        Source
+                        <ArrowUpRight size={13} />
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedId(isExpanded ? null : project.id)
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-mono text-[11px] text-[#a8a39c] transition-colors hover:text-[#f5f3ee] cursor-pointer"
                     >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                {hasProjectRepo && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-medium text-[#8DB9F0] hover:text-[#E9E8F8]"
-                  >
-                    <FaGithub size={15} />
-                    Source code
-                    <ArrowUpRight size={14} />
-                  </a>
+                      {isExpanded ? "Hide flow" : "System flow"}
+                      <ChevronDown
+                        size={13}
+                        className={`transition-transform duration-200 ${
+                          isExpanded ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                  </div>
+                </div>
+
+                {isExpanded && (
+                  <div className="mt-6 border-t border-[#f5f3ee]/[0.08] pt-5">
+                    <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#6a6660]">
+                      System flow
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {project.architecture.map((stage, sIdx) => (
+                        <div key={stage} className="flex items-center gap-2">
+                          <span className="rounded-lg border border-[#f5f3ee]/10 bg-[#050505] px-3 py-1.5 font-mono text-xs text-[#f5f3ee]">
+                            {sIdx + 1}. {stage}
+                          </span>
+                          {sIdx < project.architecture.length - 1 && (
+                            <span className="font-mono text-xs text-[#6a6660]">
+                              →
+                            </span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 )}
-              </article>
+              </motion.article>
             );
           })}
         </div>

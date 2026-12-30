@@ -1,40 +1,68 @@
-import { skills, skillCategories } from "@/data/portfolio";
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
+import { skills } from "@/data/portfolio";
+
+const groups = [
+  { label: "AI / ML & Agentic AI", categories: ["AI / ML"] },
+  { label: "Backend & APIs", categories: ["Backend"] },
+  { label: "Languages & Frontend", categories: ["Language", "Frontend"] },
+  { label: "Databases", categories: ["Database"] },
+  { label: "Cloud & DevOps", categories: ["Cloud & DevOps"] },
+  { label: "Tools & Practices", categories: ["Tools"] },
+];
 
 export default function Skills() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+
   return (
-    <section id="skills" className="scroll-mt-24 px-5 py-10 sm:px-8 sm:py-12 lg:flex lg:min-h-[calc(100svh-8.125rem)] lg:flex-col lg:justify-center lg:py-8">
-      <div className="mx-auto max-w-6xl">
-        <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-[#8DB9F0]">
-          Skills
-        </p>
-        <h2 className="section-title mb-3">Tools I use</h2>
-        <p className="mb-8 max-w-2xl text-sm leading-6 text-[#E9E8F8]/60 sm:text-base">
-          A practical mix of AI, backend, and data tools from my work and projects.
-        </p>
+    <section
+      id="skills"
+      ref={ref}
+      className="relative px-6 py-16 md:px-10 md:py-20 lg:px-12 lg:py-24"
+    >
+      <div className="mx-auto w-full max-w-6xl">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          transition={{ duration: 0.45 }}
+        >
+          <p className="eyebrow">Skills</p>
+          <h2 className="section-heading max-w-3xl">
+            Tools and technologies across my engineering stack.
+          </h2>
+        </motion.div>
 
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-          {skillCategories.map((category, index) => {
-            const categorySkills = skills.filter((skill) => skill.category === category);
-
+        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {groups.map((group, idx) => {
+            const groupSkills = skills.filter((s) =>
+              group.categories.includes(s.category)
+            );
             return (
-              <section
-                key={category}
-                className={`rounded-2xl border border-white/10 bg-white/[0.03] p-5 ${
-                  index === 0 ? "sm:col-span-2 lg:col-span-1" : ""
-                }`}
+              <motion.div
+                key={group.label}
+                initial={{ opacity: 0, y: 18 }}
+                animate={
+                  isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }
+                }
+                transition={{ duration: 0.45, delay: idx * 0.05 }}
+                className="surface-card rounded-2xl p-6"
               >
-                <h3 className="mb-3 text-sm font-semibold text-[#E9E8F8]">{category}</h3>
-                <ul className="flex flex-wrap gap-2">
-                  {categorySkills.map((skill) => (
-                    <li
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#6a6660]">
+                  {group.label}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {groupSkills.map((skill) => (
+                    <span
                       key={skill.name}
-                      className="rounded-lg border border-white/10 bg-[#080B14]/45 px-2.5 py-1.5 text-xs text-[#E9E8F8]/75"
+                      className="rounded-full border border-[#f5f3ee]/10 bg-[#050505]/70 px-3 py-1.5 font-mono text-xs text-[#f5f3ee] transition-colors hover:border-[#f5f3ee]/28"
                     >
                       {skill.name}
-                    </li>
+                    </span>
                   ))}
-                </ul>
-              </section>
+                </div>
+              </motion.div>
             );
           })}
         </div>
