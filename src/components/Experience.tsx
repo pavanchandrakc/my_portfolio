@@ -1,59 +1,103 @@
-import { education, experience } from "@/data/portfolio";
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
+import { experience, education } from "@/data/portfolio";
 
 export default function Experience() {
-  return (
-    <section id="experience" className="scroll-mt-24 px-5 py-10 sm:px-8 sm:py-12 lg:flex lg:min-h-[calc(100svh-8.125rem)] lg:flex-col lg:justify-center lg:py-7">
-      <div className="mx-auto max-w-6xl">
-        <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-[#8DB9F0]">
-          Experience
-        </p>
-        <h2 className="section-title mb-8">Where I’ve worked</h2>
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
 
-        <div className="grid gap-3 lg:grid-cols-2">
-          {experience.map((role) => (
-            <article
-              key={`${role.company}-${role.role}`}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6"
+  return (
+    <section
+      id="experience"
+      ref={ref}
+      className="relative px-6 py-16 md:px-10 md:py-20 lg:px-12 lg:py-24"
+    >
+      <div className="mx-auto w-full max-w-6xl">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          transition={{ duration: 0.45 }}
+        >
+          <p className="eyebrow">Experience</p>
+          <h2 className="section-heading max-w-3xl">
+            Where I&apos;ve shipped production systems and AI workflows.
+          </h2>
+        </motion.div>
+
+        <div className="mt-10 divide-y divide-[#f5f3ee]/[0.08] border-y border-[#f5f3ee]/[0.08]">
+          {experience.map((exp, i) => (
+            <motion.div
+              key={`${exp.company}-${exp.role}`}
+              initial={{ opacity: 0, y: 18 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+              transition={{ duration: 0.45, delay: i * 0.08 }}
+              className="grid gap-6 py-8 md:grid-cols-12 md:py-10"
             >
-              <p className="text-xs text-[#8DB9F0]">{role.duration}</p>
-              <h3 className="mt-2 text-lg font-semibold text-[#E9E8F8]">{role.role}</h3>
-              <p className="mt-1 text-sm text-[#E9E8F8]/60">
-                {role.company} · {role.location}
-              </p>
-              <ul className="mt-4 space-y-2">
-                {role.points.map((point) => (
-                  <li
-                    key={point}
-                    className="flex items-start gap-2.5 text-sm leading-5 text-[#E9E8F8]/70"
-                  >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8DB9F0]" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </article>
+              <div className="md:col-span-4">
+                <p className="font-mono text-xs text-[#a8a39c]">
+                  {exp.duration}
+                </p>
+                <p className="mt-1 font-mono text-xs text-[#6a6660]">
+                  {exp.location}
+                </p>
+              </div>
+
+              <div className="md:col-span-8">
+                <h3 className="text-lg font-medium text-[#f5f3ee] md:text-xl">
+                  {exp.role}
+                </h3>
+                <p className="mt-1 text-sm text-[#a8a39c]">{exp.company}</p>
+
+                <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#a8a39c]">
+                  {exp.points.map((point) => (
+                    <li key={point} className="flex items-start gap-3">
+                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#6a6660]" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {exp.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-full border border-[#f5f3ee]/10 bg-[#0d0d0d] px-2.5 py-1 font-mono text-[11px] text-[#a8a39c]"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
           ))}
         </div>
 
-        <div className="mt-6 border-t border-white/10 pt-5">
-          <h3 className="mb-3 text-sm font-semibold text-[#E9E8F8]">Education</h3>
-          <div>
-            {education.map((item) => (
-              <div
-                key={item.degree}
-                className="flex flex-col gap-1 border-t border-white/10 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-              >
-                <div>
-                  <p className="text-sm font-medium text-[#E9E8F8]">{item.degree}</p>
-                  <p className="text-xs leading-5 text-[#E9E8F8]/55">
-                    {item.institution} · {item.duration}
-                  </p>
+        {/* Education */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          transition={{ duration: 0.45, delay: 0.15 }}
+          className="mt-14"
+        >
+          <p className="eyebrow">Education</p>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {education.map((edu) => (
+              <div key={edu.degree} className="surface-card rounded-2xl p-5">
+                <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#6a6660]">
+                  <span>{edu.duration}</span>
+                  <span className="text-[#f5f3ee]">{edu.score}</span>
                 </div>
-                <p className="text-xs text-[#8DB9F0]">{item.score}</p>
+                <h4 className="mt-3 text-base font-medium text-[#f5f3ee]">
+                  {edu.degree}
+                </h4>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#a8a39c]">
+                  {edu.institution}
+                </p>
               </div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

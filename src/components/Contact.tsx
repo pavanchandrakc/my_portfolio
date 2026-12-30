@@ -1,69 +1,94 @@
-import { ArrowUpRight, FileText, Mail, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef, useState } from "react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { personalInfo } from "@/data/portfolio";
-
-const links = [
-  { label: "GitHub", href: personalInfo.github, icon: FaGithub },
-  { label: "LinkedIn", href: personalInfo.linkedin, icon: FaLinkedin },
-];
+import { Button } from "@/components/ui/button";
 
 export default function Contact() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    await navigator.clipboard.writeText(personalInfo.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+
   return (
-    <section id="contact" className="scroll-mt-24 px-5 py-10 sm:px-8 sm:py-12 lg:flex lg:min-h-[calc(100svh-8.125rem)] lg:flex-col lg:justify-center lg:py-8">
-      <div className="mx-auto max-w-6xl">
-        <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-[#8DB9F0]">
-          Contact
-        </p>
-        <div className="grid gap-4 lg:grid-cols-12">
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7 lg:col-span-7">
-            <h2 className="section-title mb-3">Get in touch</h2>
-            <p className="max-w-xl text-sm leading-6 text-[#E9E8F8]/60 sm:text-base">
-              Have a question about my work or want to discuss a project? Email is the best way to reach me.
-            </p>
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#E9E8F8] px-4 py-3 text-sm font-semibold text-[#080B14] transition-colors hover:bg-[#8DB9F0]"
+    <section
+      id="contact"
+      ref={ref}
+      className="relative px-6 py-16 md:px-10 md:py-24 lg:px-12"
+    >
+      <div className="mx-auto w-full max-w-6xl">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          transition={{ duration: 0.5 }}
+          className="surface-card rounded-3xl p-8 md:p-12"
+        >
+          <p className="eyebrow">Get in touch</p>
+          <h2 className="section-heading max-w-2xl">
+            Let&apos;s build something meaningful together.
+          </h2>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#a8a39c] md:text-base">
+            Open to AI/ML and backend engineering conversations, collaborations,
+            and opportunities. Reach out directly by email or connect below.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Button size="lg" asChild>
+              <a href={`mailto:${personalInfo.email}`}>
+                <Mail size={15} />
+                {personalInfo.email}
+              </a>
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              onClick={copyEmail}
             >
-              <Mail size={16} />
-              {personalInfo.email}
-              <ArrowUpRight size={15} />
-            </a>
-            <p className="mt-6 flex items-center gap-2 text-sm text-[#E9E8F8]/55">
-              <MapPin size={15} className="text-[#8DB9F0]" />
-              {personalInfo.location}
-            </p>
+              {copied ? <Check size={15} /> : <Copy size={15} />}
+              {copied ? "Copied" : "Copy email"}
+            </Button>
           </div>
 
-          <div className="flex flex-col gap-3 lg:col-span-5">
-            {links.map(({ label, href, icon: Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-1 items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm font-medium text-[#E9E8F8]/80 transition-colors hover:border-[#8DB9F0]/35 hover:text-white"
-              >
-                <span className="flex items-center gap-3">
-                  <Icon size={18} />
-                  {label}
-                </span>
-                <ArrowUpRight size={15} className="text-[#8DB9F0]" />
-              </a>
-            ))}
+          <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-[#f5f3ee]/[0.08] pt-6 font-mono text-xs text-[#a8a39c]">
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[#f5f3ee]"
+            >
+              <FaGithub size={14} />
+              GitHub
+              <ArrowUpRight size={12} />
+            </a>
+            <a
+              href={personalInfo.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[#f5f3ee]"
+            >
+              <FaLinkedin size={14} />
+              LinkedIn
+              <ArrowUpRight size={12} />
+            </a>
             <a
               href={personalInfo.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-1 items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm font-medium text-[#E9E8F8]/80 transition-colors hover:border-[#8DB9F0]/35 hover:text-white"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[#f5f3ee]"
             >
-              <span className="flex items-center gap-3">
-                <FileText size={18} />
-                Resume
-              </span>
-              <ArrowUpRight size={15} className="text-[#8DB9F0]" />
+              Resume
+              <ArrowUpRight size={12} />
             </a>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
